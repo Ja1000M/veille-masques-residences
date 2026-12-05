@@ -33,6 +33,9 @@
   .cartouche dd.video a { font-weight:600; }
   .cartouche dd.video a::before { content:"▶ "; font-size:.8em; }
   @media (max-width:36rem) { .cartouche { grid-template-columns:1fr; gap:0; } .cartouche dt { padding-top:.3rem; } }
+  .vids { display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; margin-top:1.8rem; }
+  .vids .vid { margin:0; }
+  @media (max-width:46rem) { .vids { grid-template-columns:1fr; } }
   .vid { margin:1.8rem 0 0; }
   .frame { position:relative; aspect-ratio:16/9; background:#000; box-shadow:0 1px 3px rgba(40,25,15,.12),0 10px 28px rgba(40,25,15,.2); }
   .frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
@@ -90,6 +93,17 @@
     <div class="dots"><button type="button" class="dot" aria-label="1 / 10"></button><button type="button" class="dot" aria-label="2 / 10"></button><button type="button" class="dot" aria-label="3 / 10"></button><button type="button" class="dot" aria-label="4 / 10"></button><button type="button" class="dot" aria-label="5 / 10"></button><button type="button" class="dot" aria-label="6 / 10"></button><button type="button" class="dot" aria-label="7 / 10"></button><button type="button" class="dot" aria-label="8 / 10"></button><button type="button" class="dot" aria-label="9 / 10"></button><button type="button" class="dot" aria-label="10 / 10"></button></div>
   </div>
   <p class="more"><a class="btn" href="https://www.flickr.com/photos/kcecilek/sets/72157661368955677/" target="_blank" rel="noopener">写真をもっと見る / <span lang="fr">Voir plus de photos</span></a></p>
+  <div class="vids">
+    <div class="vid">
+      <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/4Lst66pETxA" title="Bande-annonce — Gaumont" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <p class="vcap">▶ 予告編(ゴーモン) / <span lang="fr">Bande-annonce — Gaumont</span> — <a href="https://www.youtube.com/watch?v=4Lst66pETxA" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+    <div class="vid">
+      <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/vWN7f5IaF98" title="Teaser — Gaumont" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <p class="vcap">▶ ティーザー(ゴーモン) / <span lang="fr">Teaser — Gaumont</span> — <a href="https://www.youtube.com/watch?v=vWN7f5IaF98" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </div>
+
   <section class="piece fiche">
     <dl class="cartouche">
       <dt>種別 / <span lang="fr">Genre</span></dt>
