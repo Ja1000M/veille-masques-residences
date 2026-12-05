@@ -25,6 +25,14 @@
   a.btn { display:inline-block; padding:.5rem 1.1rem; border:1px solid var(--accent); border-radius:2px;
           font:.85rem/1.4 system-ui,sans-serif; text-decoration:none; color:var(--accent); background:transparent; }
   a.btn:hover, a.btn:focus-visible { background:var(--accent); color:#fff; }
+  .cartouche { display:grid; grid-template-columns:max-content 1fr; gap:.15rem 1.2rem; margin:1rem 0 1.4rem; padding:1rem 1.2rem;
+               background:#fff; border:1px solid var(--line); border-left:3px solid var(--accent); font:.85rem/1.55 system-ui,sans-serif; }
+  .cartouche dt { color:var(--muted); font-size:.74rem; letter-spacing:.04em; padding-top:.1rem; }
+  .cartouche dd { margin:0 0 .45rem; color:var(--ink); }
+  .cartouche dd [lang="fr"] { color:#3d3935; }
+  .cartouche dd.video a { font-weight:600; }
+  .cartouche dd.video a::before { content:"▶ "; font-size:.8em; }
+  @media (max-width:36rem) { .cartouche { grid-template-columns:1fr; gap:0; } .cartouche dt { padding-top:.3rem; } }
   .gallery { margin:1.6rem 0 0; }
   .stage { position:relative; display:flex; justify-content:center; align-items:center; min-height:10rem; padding:.6rem 0 1rem; touch-action:pan-y; }
   .slide { display:none; margin:0; }
@@ -56,9 +64,22 @@
   <p class="fr" lang="fr"><span class="tag">FR</span>Cécile Kretschmar est factrice de masques et maquilleuse pour le théâtre, l'opéra et le cinéma en France. Active depuis 1986, elle a créé des masques pour 42 spectacles recensés. Voici sept d'entre eux.</p>
 
   <h2>天国でまた会おう <small>/ <span lang="fr">Au revoir là-haut</span> (2017)</small></h2>
-  <p><span class="tag">JP</span>映画。監督:アルベール・デュポンテル。第一次世界大戦後のパリを舞台に、顔に重傷を負った帰還兵エドゥアールが、傷を隠すために仮面をつくり始めます。セシルはこの映画の仮面を考案し、制作しました。</p>
-  <p class="fr" lang="fr"><span class="tag">FR</span>Film d'Albert Dupontel. Dans le Paris d'après la Grande Guerre, Édouard, grièvement blessé au visage, se met à fabriquer des masques pour cacher sa blessure. Cécile a conçu et fabriqué les masques du film.</p>
-  <p class="link"><a href="https://eiga.com/movie/89102">eiga.com — 天国でまた会おう</a></p>
+  <section class="piece">
+    <dl class="cartouche">
+      <dt>種別 / <span lang="fr">Genre</span></dt>
+      <dd>映画(長編) / <span lang="fr">Cinéma (long métrage)</span></dd>
+      <dt>監督 / <span lang="fr">Réalisation</span></dt>
+      <dd>Albert Dupontel</dd>
+      <dt>年 / <span lang="fr">Année</span></dt>
+      <dd>2017</dd>
+      <dt>担当 / <span lang="fr">Rôle de Cécile</span></dt>
+      <dd>仮面の考案・制作 / <span lang="fr">Conception et fabrication des masques</span></dd>
+      <dt>リンク / <span lang="fr">Lien</span></dt>
+      <dd><a href="https://eiga.com/movie/89102" target="_blank" rel="noopener">eiga.com — 天国でまた会おう</a></dd>
+    </dl>
+  <p><span class="tag">JP</span>第一次世界大戦後のパリを舞台に、顔に重傷を負った帰還兵エドゥアールが、傷を隠すために仮面をつくり始めます。セシルはこの映画の仮面を考案し、制作しました。</p>
+  <p class="fr" lang="fr"><span class="tag">FR</span>Dans le Paris d'après la Grande Guerre, Édouard, grièvement blessé au visage, se met à fabriquer des masques pour cacher sa blessure. Cécile a conçu et fabriqué les masques du film.</p>
+  </section>
   <div class="gallery" role="region" aria-roledescription="carousel" aria-label="天国でまた会おう / Au revoir là-haut — 写真 / photos" tabindex="0">
     <div class="stage">
       <figure class="slide" id="38184898364"><img src="https://live.staticflickr.com/4520/38184898364_bf235df612.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 1/10" loading="lazy" decoding="async"></figure>
@@ -78,20 +99,78 @@
   </div>
   <p class="more"><a class="btn" href="https://www.flickr.com/photos/kcecilek/sets/72157661368955677/" target="_blank" rel="noopener">写真をもっと見る / <span lang="fr">Voir plus de photos</span></a></p>
 
+
   <h2>『ダヴィッドとジョナタス』 <small>/ <span lang="fr">David et Jonathas</span> (2023)</small></h2>
-  <p><span class="tag">JP</span>オペラ(マルク=アントワーヌ・シャルパンティエ作曲)。演出:Jean Bellorini。カーン劇場で、2023年11月に制作・初演され、ルクセンブルク、リール、ナンシー、パリを巡演しました。セシルは仮面、メイクアップ、かつら、髪型を制作しました。</p>
-  <p class="fr" lang="fr"><span class="tag">FR</span>Opéra de Marc-Antoine Charpentier, mis en scène par Jean Bellorini. Créé au théâtre de Caen en novembre 2023, puis en tournée à Luxembourg, Lille, Nancy et Paris. Cécile a créé les masques, les maquillages, les perruques et les coiffures.</p>
-  <p class="link"><a href="https://theatre.caen.fr/sites/theatre/files/2023-11/programme_David_Jonathas.pdf">Théâtre de Caen — programme</a></p>
+  <section class="piece">
+    <dl class="cartouche">
+      <dt>種別 / <span lang="fr">Genre</span></dt>
+      <dd>オペラ(聖書に取材した悲劇) / <span lang="fr">Opéra (tragédie biblique)</span></dd>
+      <dt>作曲 / <span lang="fr">Musique</span></dt>
+      <dd>Marc-Antoine Charpentier(1688)</dd>
+      <dt>演出 / <span lang="fr">Mise en scène</span></dt>
+      <dd>Jean Bellorini</dd>
+      <dt>音楽監督 / <span lang="fr">Direction musicale</span></dt>
+      <dd>Sébastien Daucé, Ensemble Correspondances</dd>
+      <dt>場所 / <span lang="fr">Lieu</span></dt>
+      <dd>カーン劇場(創作) / <span lang="fr">Théâtre de Caen (création)</span>。巡演 / <span lang="fr">tournée</span> : Luxembourg, Nancy, Paris (Théâtre des Champs-Élysées), Lille</dd>
+      <dt>年 / <span lang="fr">Année</span></dt>
+      <dd>2023年11月に初演、2024年まで巡演 / <span lang="fr">création en novembre 2023, tournée en 2024</span></dd>
+      <dt>担当 / <span lang="fr">Rôle de Cécile</span></dt>
+      <dd>仮面、メイクアップ、かつら、髪型 / <span lang="fr">Masques, maquillages, perruques et coiffures</span></dd>
+      <dt>映像 / <span lang="fr">Vidéo</span></dt>
+      <dd class="video"><a href="https://www.tiktok.com/@operalille/video/7439784501061979424" target="_blank" rel="noopener">セシルが仮面の制作を語る(オペラ・ド・リール) / <span lang="fr">Cécile Kretschmar, dans les coulisses de la fabrication des masques — Opéra de Lille (TikTok)</span></a></dd>
+      <dt>リンク / <span lang="fr">Lien</span></dt>
+      <dd><a href="https://theatre.caen.fr/sites/theatre/files/2023-11/programme_David_Jonathas.pdf" target="_blank" rel="noopener">Théâtre de Caen — programme (PDF)</a></dd>
+    </dl>
+  <p><span class="tag">JP</span>聖書に取材した悲劇。イスラエル人とペリシテ人の戦争のさなか、親友同士のダヴィッドとジョナタスは敵対する陣営に分かれます。セシルは仮面、メイクアップ、かつら、髪型を制作しました。</p>
+  <p class="fr" lang="fr"><span class="tag">FR</span>Tragédie biblique : en pleine guerre entre Israélites et Philistins, David et Jonathas, meilleurs amis, se retrouvent dans des camps ennemis. Cécile a créé les masques, les maquillages, les perruques et les coiffures.</p>
+  </section>
 
   <h2><span lang="fr">L'Ordre du jour</span> <small>(2026)</small></h2>
-  <p><span class="tag">JP</span>演劇。Éric Vuillard の小説にもとづく作品で、演出は Jean Bellorini。パリのコメディ=フランセーズ、ヴィエ・コロンビエ劇場で2026年3月から5月に上演されました。セシルはこの舞台の仮面とメイクアップを手がけました。</p>
-  <p class="fr" lang="fr"><span class="tag">FR</span>Théâtre, d'après le roman d'Éric Vuillard, mis en scène par Jean Bellorini. Création à la Comédie-Française, au Théâtre du Vieux-Colombier, du 25 mars au 3 mai 2026. Cécile a créé les masques et le maquillage du spectacle.</p>
-  <p class="link"><a href="https://www.comedie-francaise.fr/en/2025-2026/lordre-du-jour">Comédie-Française — L'Ordre du jour</a></p>
+  <section class="piece">
+    <dl class="cartouche">
+      <dt>種別 / <span lang="fr">Genre</span></dt>
+      <dd>演劇(小説の舞台化) / <span lang="fr">Théâtre (adaptation d’un récit)</span></dd>
+      <dt>原作 / <span lang="fr">D'après</span></dt>
+      <dd>Éric Vuillard(ゴンクール賞 2017 / <span lang="fr">prix Goncourt 2017</span>)</dd>
+      <dt>脚色・演出 / <span lang="fr">Adaptation et mise en scène</span></dt>
+      <dd>Jean Bellorini</dd>
+      <dt>場所 / <span lang="fr">Lieu</span></dt>
+      <dd>Comédie-Française, Théâtre du Vieux-Colombier(パリ / <span lang="fr">Paris</span>)</dd>
+      <dt>年 / <span lang="fr">Année</span></dt>
+      <dd>2026年3月25日〜5月3日 / <span lang="fr">du 25 mars au 3 mai 2026</span></dd>
+      <dt>担当 / <span lang="fr">Rôle de Cécile</span></dt>
+      <dd>仮面、メイクアップ、髪型 / <span lang="fr">Masques, maquillages et coiffures</span></dd>
+      <dt>映像 / <span lang="fr">Vidéo</span></dt>
+      <dd class="video"><a href="https://www.youtube.com/watch?v=PCF4H5DXM5M" target="_blank" rel="noopener">予告編(コメディ=フランセーズ) / <span lang="fr">Bande-annonce — Comédie-Française (YouTube)</span></a></dd>
+      <dt>リンク / <span lang="fr">Lien</span></dt>
+      <dd><a href="https://www.comedie-francaise.fr/en/2025-2026/lordre-du-jour" target="_blank" rel="noopener">Comédie-Française — L'Ordre du jour</a></dd>
+    </dl>
+  <p><span class="tag">JP</span>1933年2月20日、ドイツの有力実業家24人がゲーリングとヒトラーに迎えられ、ナチ党の選挙資金の提供に応じます。Éric Vuillard の小説はこの会合から始まります。舞台では、四人の俳優が代わるがわる誇張された張り子の仮面をかぶります。</p>
+  <p class="fr" lang="fr"><span class="tag">FR</span>Le récit s'ouvre le 20 février 1933 : vingt-quatre grands patrons allemands, reçus par Göring et Hitler, financent la campagne du parti nazi. Quatre comédiens de la troupe y portent tour à tour des masques grotesques en papier mâché créés par Cécile.</p>
+  </section>
 
   <h2><span lang="fr">Minetti</span> <small>(2002)</small></h2>
-  <p><span class="tag">JP</span>演劇。トーマス・ベルンハルト作。演出:Claudia Stavisky、主演:Michel Bouquet。2002年2月、リヨンのセレスティン劇場で初演。老俳優がジェームズ・アンソールの作ったリア王の仮面を持ち歩くこの戯曲のために、セシルはジェームズ・アンソールの絵画に着想を得た一連の仮面を制作しました。</p>
-  <p class="fr" lang="fr"><span class="tag">FR</span>Pièce de Thomas Bernhard, mise en scène de Claudia Stavisky, avec Michel Bouquet, créée aux Célestins, Théâtre de Lyon, en février 2002. Un vieil acteur y emporte le masque de Lear fait pour lui par Ensor : Cécile a réalisé une série de masques inspirée d'une peinture de James Ensor.</p>
-  <p class="link"><a href="https://festival-avignon.com/en/edition-2002/programme/minetti-29119">Festival d'Avignon 2002 — fiche Minetti</a></p>
+  <section class="piece">
+    <dl class="cartouche">
+      <dt>種別 / <span lang="fr">Genre</span></dt>
+      <dd>演劇 / <span lang="fr">Théâtre</span></dd>
+      <dt>作 / <span lang="fr">Texte</span></dt>
+      <dd>Thomas Bernhard</dd>
+      <dt>演出 / <span lang="fr">Mise en scène</span></dt>
+      <dd>Claudia Stavisky(主演 / <span lang="fr">avec</span> Michel Bouquet)</dd>
+      <dt>場所 / <span lang="fr">Lieu</span></dt>
+      <dd>Théâtre des Célestins(リヨン / <span lang="fr">Lyon</span>)</dd>
+      <dt>年 / <span lang="fr">Année</span></dt>
+      <dd>2002年2月 / <span lang="fr">février 2002</span></dd>
+      <dt>担当 / <span lang="fr">Rôle de Cécile</span></dt>
+      <dd>ジェームズ・アンソールの絵画に着想を得た一連の仮面 / <span lang="fr">Série de masques inspirée d’une peinture de James Ensor</span></dd>
+      <dt>リンク / <span lang="fr">Lien</span></dt>
+      <dd><a href="https://festival-avignon.com/en/edition-2002/programme/minetti-29119" target="_blank" rel="noopener">Festival d'Avignon 2002 — fiche Minetti</a></dd>
+    </dl>
+  <p><span class="tag">JP</span>老俳優がジェームズ・アンソールの作ったリア王の仮面を持ち歩く物語。セシルは、アンソールの絵画に着想を得た一連の仮面を制作しました。</p>
+  <p class="fr" lang="fr"><span class="tag">FR</span>Un vieil acteur emporte le masque de Lear fait pour lui par Ensor. Cécile a réalisé une série de masques inspirée d'une peinture de James Ensor.</p>
+  </section>
   <div class="gallery" role="region" aria-roledescription="carousel" aria-label="Minetti — 写真 / photos" tabindex="0">
     <div class="stage">
       <figure class="slide" id="2308057716"><img src="https://live.staticflickr.com/2385/2308057716_cd0bbbf664.jpg" alt="Minetti — photo 1/11" loading="lazy" decoding="async"></figure>
@@ -112,10 +191,28 @@
   </div>
   <p class="more"><a class="btn" href="https://www.flickr.com/photos/kcecilek/albums/72157612703350419/with/49939182946" target="_blank" rel="noopener">写真をもっと見る / <span lang="fr">Voir plus de photos</span></a></p>
 
+
   <h2><span lang="fr">L'Ivrogne dans la brousse</span> <small>(2002)</small></h2>
-  <p><span class="tag">JP</span>演劇。エイモス・チュツオーラの小説『やし酒飲み』にもとづく作品で、演出:Philippe Adrien。2002年、パリのテンペスト劇場(Théâtre de la Tempête)で上演されました。セシルはこの舞台の仮面を制作しました。</p>
-  <p class="fr" lang="fr"><span class="tag">FR</span>Théâtre, d'après le roman d'Amos Tutuola, mis en scène par Philippe Adrien, présenté en 2002 au Théâtre de la Tempête, à Paris. Cécile en a fait les masques.</p>
-  <p class="link"><a href="https://lesarchivesduspectacle.net/p/2927-Philippe-Adrien">Les Archives du spectacle — Philippe Adrien</a></p>
+  <section class="piece">
+    <dl class="cartouche">
+      <dt>種別 / <span lang="fr">Genre</span></dt>
+      <dd>演劇(小説の舞台化) / <span lang="fr">Théâtre (adaptation d’un roman)</span></dd>
+      <dt>原作 / <span lang="fr">D'après</span></dt>
+      <dd>Amos Tutuola</dd>
+      <dt>演出 / <span lang="fr">Mise en scène</span></dt>
+      <dd>Philippe Adrien</dd>
+      <dt>場所 / <span lang="fr">Lieu</span></dt>
+      <dd>Théâtre de la Tempête(パリ / <span lang="fr">Paris</span>)</dd>
+      <dt>年 / <span lang="fr">Année</span></dt>
+      <dd>2002</dd>
+      <dt>担当 / <span lang="fr">Rôle de Cécile</span></dt>
+      <dd>仮面 / <span lang="fr">Masques</span></dd>
+      <dt>リンク / <span lang="fr">Lien</span></dt>
+      <dd><a href="https://lesarchivesduspectacle.net/p/2927-Philippe-Adrien" target="_blank" rel="noopener">Les Archives du spectacle — Philippe Adrien</a></dd>
+    </dl>
+  <p><span class="tag">JP</span>エイモス・チュツオーラの小説『やし酒飲み』にもとづく作品。セシルはこの舞台の仮面を制作しました。</p>
+  <p class="fr" lang="fr"><span class="tag">FR</span>D'après le roman d'Amos Tutuola. Cécile en a fait les masques.</p>
+  </section>
   <div class="gallery" role="region" aria-roledescription="carousel" aria-label="L'Ivrogne dans la brousse — 写真 / photos" tabindex="0">
     <div class="stage">
       <figure class="slide" id="2307255505"><img src="https://live.staticflickr.com/2234/2307255505_2c0e0489b6.jpg" alt="L'Ivrogne dans la brousse — photo 1/9" loading="lazy" decoding="async"></figure>
@@ -134,10 +231,26 @@
   </div>
   <p class="more"><a class="btn" href="https://www.flickr.com/photos/kcecilek/albums/72157612703326649/" target="_blank" rel="noopener">写真をもっと見る / <span lang="fr">Voir plus de photos</span></a></p>
 
+
   <h2><span lang="fr">Calacas</span> <small>(2011)</small></h2>
-  <p><span class="tag">JP</span>騎馬劇。バルタバス率いるジンガロ騎馬劇団の作品で、2011年11月、パリ近郊オーベルヴィリエで初演。メキシコの死者の祭りに着想を得、骸骨たち(calacas)が主役です。セシルはその仮面を制作しました。</p>
-  <p class="fr" lang="fr"><span class="tag">FR</span>Théâtre équestre de Bartabas (Zingaro), créé à Aubervilliers en novembre 2011, inspiré de la fête mexicaine des morts : les squelettes, les calacas, en sont les héros. Cécile a fait les masques.</p>
-  <p class="link"><a href="https://eshop.bartabas.fr/produit/program-calacas/?lang=en">Théâtre équestre Zingaro — programme Calacas</a></p>
+  <section class="piece">
+    <dl class="cartouche">
+      <dt>種別 / <span lang="fr">Genre</span></dt>
+      <dd>騎馬劇 / <span lang="fr">Théâtre équestre</span></dd>
+      <dt>演出 / <span lang="fr">Mise en scène</span></dt>
+      <dd>Bartabas(Zingaro)</dd>
+      <dt>場所 / <span lang="fr">Lieu</span></dt>
+      <dd>オーベルヴィリエ(パリ近郊) / <span lang="fr">Aubervilliers</span></dd>
+      <dt>年 / <span lang="fr">Année</span></dt>
+      <dd>2011年11月 / <span lang="fr">novembre 2011</span></dd>
+      <dt>担当 / <span lang="fr">Rôle de Cécile</span></dt>
+      <dd>仮面 / <span lang="fr">Masques</span></dd>
+      <dt>リンク / <span lang="fr">Lien</span></dt>
+      <dd><a href="https://eshop.bartabas.fr/produit/program-calacas/?lang=en" target="_blank" rel="noopener">Théâtre équestre Zingaro — programme Calacas</a></dd>
+    </dl>
+  <p><span class="tag">JP</span>メキシコの死者の祭りに着想を得た作品で、骸骨たち(calacas)が主役です。セシルはその仮面を制作しました。</p>
+  <p class="fr" lang="fr"><span class="tag">FR</span>Inspiré de la fête mexicaine des morts : les squelettes, les calacas, en sont les héros. Cécile a fait les masques.</p>
+  </section>
   <div class="gallery" role="region" aria-roledescription="carousel" aria-label="Calacas — 写真 / photos" tabindex="0">
     <div class="stage">
       <figure class="slide" id="6744512281"><img src="https://live.staticflickr.com/7155/6744512281_a0cace42c0_c.jpg" alt="Calacas — photo 1/8" loading="lazy" decoding="async"></figure>
@@ -155,10 +268,26 @@
   </div>
   <p class="more"><a class="btn" href="https://www.flickr.com/photos/kcecilek/albums/72157628986631787/with/6744908615" target="_blank" rel="noopener">写真をもっと見る / <span lang="fr">Voir plus de photos</span></a></p>
 
+
   <h2><span lang="fr">Buster Keaton</span> <small>(2021)</small></h2>
-  <p><span class="tag">JP</span>演劇。モノクロ映画の喜劇人バスター・キートンへのオマージュで、構成・演出:Marcial Di Fonzo Bo、Élise Vigier。2021年1月、カーンの Comédie de Caen で初演。五人の俳優がそれぞれキートンを演じます。セシルは仮面とかつらを手がけました。</p>
-  <p class="fr" lang="fr"><span class="tag">FR</span>Hommage au cinéma muet, conçu et mis en scène par Marcial Di Fonzo Bo et Élise Vigier, créé à la Comédie de Caen en janvier 2021 : cinq comédiens y incarnent Buster Keaton. Cécile a fait les masques et les perruques.</p>
-  <p class="link"><a href="https://www.comediedecaen.com/programmation/2020-2021/buster-keaton/">Comédie de Caen — Buster Keaton</a></p>
+  <section class="piece">
+    <dl class="cartouche">
+      <dt>種別 / <span lang="fr">Genre</span></dt>
+      <dd>演劇 / <span lang="fr">Théâtre</span></dd>
+      <dt>構成・演出 / <span lang="fr">Conception et mise en scène</span></dt>
+      <dd>Marcial Di Fonzo Bo, Élise Vigier</dd>
+      <dt>場所 / <span lang="fr">Lieu</span></dt>
+      <dd>Comédie de Caen(カーン) / <span lang="fr">Caen</span></dd>
+      <dt>年 / <span lang="fr">Année</span></dt>
+      <dd>2021</dd>
+      <dt>担当 / <span lang="fr">Rôle de Cécile</span></dt>
+      <dd>仮面、かつら / <span lang="fr">Masques et perruques</span></dd>
+      <dt>リンク / <span lang="fr">Lien</span></dt>
+      <dd><a href="https://www.comediedecaen.com/programmation/2020-2021/buster-keaton/" target="_blank" rel="noopener">Comédie de Caen — Buster Keaton</a></dd>
+    </dl>
+  <p><span class="tag">JP</span>モノクロ映画の喜劇人バスター・キートンへのオマージュ。五人の俳優がそれぞれキートンを演じます。セシルは仮面とかつらを手がけました。</p>
+  <p class="fr" lang="fr"><span class="tag">FR</span>Hommage au cinéma muet : cinq comédiens y incarnent Buster Keaton. Cécile a fait les masques et les perruques.</p>
+  </section>
 
   <footer>
     <p>出典 / Sources : <a href="https://lesarchivesduspectacle.net/p/2673-Cecile-Kretschmar">Les Archives du spectacle</a></p>
