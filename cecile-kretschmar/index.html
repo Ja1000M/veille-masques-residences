@@ -10,33 +10,40 @@
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink);
          font:17px/1.75 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif; }
-  main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.4rem 5rem; }
-  h1 { font-size: 1.9rem; line-height:1.3; margin:0 0 .3rem; font-weight:600; }
-  .sub { color:var(--muted); margin:0 0 2.2rem; }
-  h2 { font-size:1.25rem; margin:3rem 0 .8rem; padding-top:1.4rem; border-top:1px solid var(--line); font-weight:600; }
-  h2 small { color:var(--muted); font-weight:400; font-size:.95rem; }
+  main { max-width: 52rem; margin: 0 auto; padding: 4rem 1.4rem 5rem; }
+  h1 { font-size: 2.2rem; line-height:1.25; margin:0 0 .5rem; font-weight:600; letter-spacing:.02em; }
+  .sub { color:var(--accent); margin:0 0 2.4rem; letter-spacing:.12em; font-size:.9rem; font-family:system-ui,sans-serif; text-transform:uppercase; }
+  h2 { font-size:1.5rem; line-height:1.35; margin:4rem 0 1rem; padding-top:1.6rem; border-top:1px solid var(--line); font-weight:600; }
+  h2 small { color:var(--muted); font-weight:400; font-size:1rem; }
   p { margin:.6rem 0; }
   .fr { color:#3d3935; font-family: Georgia,"Times New Roman",serif; font-size:.97rem; }
   .tag { display:inline-block; min-width:2rem; margin-right:.5rem; font-size:.72rem; letter-spacing:.08em;
          color:var(--accent); font-family: system-ui,sans-serif; font-weight:600; }
   .link { font-size:.85rem; font-family: system-ui,sans-serif; margin-top:.4rem; }
   a { color:var(--accent); text-underline-offset:3px; }
-  .more { margin:.9rem 0 0; }
+  .more { margin:1.3rem 0 0; text-align:center; }
   a.btn { display:inline-block; padding:.5rem 1.1rem; border:1px solid var(--accent); border-radius:2px;
           font:.85rem/1.4 system-ui,sans-serif; text-decoration:none; color:var(--accent); background:transparent; }
   a.btn:hover, a.btn:focus-visible { background:var(--accent); color:#fff; }
-  .gallery { position:relative; margin:1.2rem 0 0; background:#ece7df; border:1px solid var(--line); }
-  .track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
-  .track::-webkit-scrollbar { display:none; }
-  .slide { flex:0 0 100%; margin:0; scroll-snap-align:center; height:min(26rem,70vw); display:flex; align-items:center; justify-content:center; }
-  .slide img { max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; display:block; }
-  .nav { position:absolute; top:50%; transform:translateY(-50%); width:2.6rem; height:2.6rem; border:0; border-radius:50%;
-         background:rgba(250,248,245,.88); color:var(--accent); font:1.7rem/1 system-ui,sans-serif; cursor:pointer; padding:0 0 .2rem; }
-  .nav:hover, .nav:focus-visible { background:var(--accent); color:#fff; }
-  .nav[disabled] { opacity:.25; cursor:default; }
-  .prev { left:.5rem; } .next { right:.5rem; }
-  .count { position:absolute; right:.6rem; bottom:.5rem; margin:0; padding:.1rem .55rem; background:rgba(28,27,26,.7); color:#fff; font:.75rem/1.5 system-ui,sans-serif; border-radius:2px; }
-  @media (prefers-reduced-motion:reduce) { .track { scroll-behavior:auto; } }
+  .gallery { margin:1.6rem 0 0; }
+  .stage { position:relative; background:#efeae3; display:flex; justify-content:center; align-items:center; min-height:10rem; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(60,40,30,.08); touch-action:pan-y; }
+  .slide { display:none; margin:0; }
+  .slide.on { display:block; animation:fade .35s ease; }
+  .slide img { display:block; max-width:100%; max-height:min(78vh,44rem); width:auto; height:auto; margin:0 auto; }
+  @keyframes fade { from { opacity:0; } to { opacity:1; } }
+  .nav { position:absolute; top:50%; transform:translateY(-50%); width:2.8rem; height:2.8rem; border:0; border-radius:50%;
+         background:rgba(255,255,255,.82); color:var(--ink); font:1.9rem/1 system-ui,sans-serif; cursor:pointer; padding:0 0 .25rem;
+         box-shadow:0 1px 6px rgba(0,0,0,.18); transition:background .15s,color .15s; z-index:2; }
+  .nav:hover, .nav:focus-visible { background:var(--accent); color:#fff; outline:none; }
+  .prev { left:.7rem; } .next { right:.7rem; }
+  .dots { display:flex; justify-content:center; flex-wrap:wrap; gap:.15rem; margin-top:.7rem; }
+  .dot { width:1.5rem; height:1.5rem; padding:0; border:0; background:none; cursor:pointer; position:relative; }
+  .dot::after { content:""; position:absolute; left:50%; top:50%; width:.55rem; height:.55rem; margin:-.275rem 0 0 -.275rem; border-radius:50%; background:#c9c1b6; transition:background .2s,transform .2s; }
+  .dot:hover::after { background:#a89d90; }
+  .dot[aria-current="true"]::after { background:var(--accent); transform:scale(1.3); }
+  .dot:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; border-radius:50%; }
+  @media (prefers-reduced-motion:reduce) { .slide.on { animation:none; } }
+  @media (max-width:36rem) { .nav { width:2.3rem; height:2.3rem; font-size:1.6rem; } .prev { left:.4rem; } .next { right:.4rem; } }
   footer { margin-top:3.5rem; padding-top:1.2rem; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; font-family:system-ui,sans-serif; }
 </style>
 </head>
@@ -53,21 +60,21 @@
   <p class="fr" lang="fr"><span class="tag">FR</span>Film d'Albert Dupontel. Dans le Paris d'après la Grande Guerre, Édouard, grièvement blessé au visage, se met à fabriquer des masques pour cacher sa blessure. Cécile a conçu et fabriqué les masques du film.</p>
   <p class="link"><a href="https://eiga.com/movie/89102">eiga.com — 天国でまた会おう</a></p>
   <div class="gallery" role="region" aria-roledescription="carousel" aria-label="天国でまた会おう / Au revoir là-haut — 写真 / photos" tabindex="0">
-    <div class="track">
-<figure class="slide" id="38184898364"><img src="https://live.staticflickr.com/4520/38184898364_bf235df612.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 1/10" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="24077747857"><img src="https://live.staticflickr.com/4637/24077747857_bafea9d114.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 2/10" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="27165468019"><img src="https://live.staticflickr.com/4558/27165468019_e945607966_z.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 3/10" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="47834548061"><img src="https://live.staticflickr.com/65535/47834548061_99a550fee7_z.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 4/10" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="40597705772"><img src="https://live.staticflickr.com/4754/40597705772_6748b0b023.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 5/10" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="27165468359"><img src="https://live.staticflickr.com/4643/27165468359_435ee72eba_c.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 6/10" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="38942951471"><img src="https://live.staticflickr.com/4535/38942951471_39cca203a1.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 7/10" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="24077746197"><img src="https://live.staticflickr.com/4543/24077746197_22652e0d08.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 8/10" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="38942951261"><img src="https://live.staticflickr.com/4596/38942951261_cacaf51c19.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 9/10" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="27165465729"><img src="https://live.staticflickr.com/4594/27165465729_33b8558854_w.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 10/10" loading="lazy" decoding="async"></figure>
+    <div class="stage">
+      <figure class="slide" id="38184898364"><img src="https://live.staticflickr.com/4520/38184898364_bf235df612.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 1/10" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="24077747857"><img src="https://live.staticflickr.com/4637/24077747857_bafea9d114.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 2/10" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="27165468019"><img src="https://live.staticflickr.com/4558/27165468019_e945607966_z.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 3/10" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="47834548061"><img src="https://live.staticflickr.com/65535/47834548061_99a550fee7_z.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 4/10" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="40597705772"><img src="https://live.staticflickr.com/4754/40597705772_6748b0b023.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 5/10" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="27165468359"><img src="https://live.staticflickr.com/4643/27165468359_435ee72eba_c.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 6/10" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="38942951471"><img src="https://live.staticflickr.com/4535/38942951471_39cca203a1.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 7/10" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="24077746197"><img src="https://live.staticflickr.com/4543/24077746197_22652e0d08.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 8/10" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="38942951261"><img src="https://live.staticflickr.com/4596/38942951261_cacaf51c19.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 9/10" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="27165465729"><img src="https://live.staticflickr.com/4594/27165465729_33b8558854_w.jpg" alt="天国でまた会おう / Au revoir là-haut — photo 10/10" loading="lazy" decoding="async"></figure>
+      <button class="nav prev" type="button" aria-label="前へ / Précédent">‹</button>
+      <button class="nav next" type="button" aria-label="次へ / Suivant">›</button>
     </div>
-    <button class="nav prev" type="button" aria-label="前へ / Précédent">‹</button>
-    <button class="nav next" type="button" aria-label="次へ / Suivant">›</button>
-    <p class="count" aria-live="polite">1 / 10</p>
+    <div class="dots"><button type="button" class="dot" aria-label="1 / 10"></button><button type="button" class="dot" aria-label="2 / 10"></button><button type="button" class="dot" aria-label="3 / 10"></button><button type="button" class="dot" aria-label="4 / 10"></button><button type="button" class="dot" aria-label="5 / 10"></button><button type="button" class="dot" aria-label="6 / 10"></button><button type="button" class="dot" aria-label="7 / 10"></button><button type="button" class="dot" aria-label="8 / 10"></button><button type="button" class="dot" aria-label="9 / 10"></button><button type="button" class="dot" aria-label="10 / 10"></button></div>
   </div>
   <p class="more"><a class="btn" href="https://www.flickr.com/photos/kcecilek/sets/72157661368955677/" target="_blank" rel="noopener">写真をもっと見る / <span lang="fr">Voir plus de photos</span></a></p>
 
@@ -86,22 +93,22 @@
   <p class="fr" lang="fr"><span class="tag">FR</span>Pièce de Thomas Bernhard, mise en scène de Claudia Stavisky, avec Michel Bouquet, créée aux Célestins, Théâtre de Lyon, en février 2002. Un vieil acteur y emporte le masque de Lear fait pour lui par Ensor : Cécile a réalisé une série de masques inspirée d'une peinture de James Ensor.</p>
   <p class="link"><a href="https://festival-avignon.com/en/edition-2002/programme/minetti-29119">Festival d'Avignon 2002 — fiche Minetti</a></p>
   <div class="gallery" role="region" aria-roledescription="carousel" aria-label="Minetti — 写真 / photos" tabindex="0">
-    <div class="track">
-<figure class="slide" id="2308057716"><img src="https://live.staticflickr.com/2385/2308057716_cd0bbbf664.jpg" alt="Minetti — photo 1/11" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2308057510"><img src="https://live.staticflickr.com/3150/2308057510_92cbbebbc7.jpg" alt="Minetti — photo 2/11" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2308057290"><img src="https://live.staticflickr.com/3102/2308057290_42c791a710.jpg" alt="Minetti — photo 3/11" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2308056868"><img src="https://live.staticflickr.com/2142/2308056868_2f4e2638a9_c.jpg" alt="Minetti — photo 4/11" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2307250905"><img src="https://live.staticflickr.com/2041/2307250905_f3548cb50c.jpg" alt="Minetti — photo 5/11" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2308056486"><img src="https://live.staticflickr.com/3116/2308056486_9f976cf55c.jpg" alt="Minetti — photo 6/11" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2307250447"><img src="https://live.staticflickr.com/2014/2307250447_8741a246a2.jpg" alt="Minetti — photo 7/11" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2307250293"><img src="https://live.staticflickr.com/2295/2307250293_33664eabfa.jpg" alt="Minetti — photo 8/11" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2307250101"><img src="https://live.staticflickr.com/2032/2307250101_0ab1cf8239.jpg" alt="Minetti — photo 9/11" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2307249887"><img src="https://live.staticflickr.com/2076/2307249887_69b9337777.jpg" alt="Minetti — photo 10/11" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2308055380"><img src="https://live.staticflickr.com/3036/2308055380_4d08b96466.jpg" alt="Minetti — photo 11/11" loading="lazy" decoding="async"></figure>
+    <div class="stage">
+      <figure class="slide" id="2308057716"><img src="https://live.staticflickr.com/2385/2308057716_cd0bbbf664.jpg" alt="Minetti — photo 1/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308057510"><img src="https://live.staticflickr.com/3150/2308057510_92cbbebbc7.jpg" alt="Minetti — photo 2/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308057290"><img src="https://live.staticflickr.com/3102/2308057290_42c791a710.jpg" alt="Minetti — photo 3/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308056868"><img src="https://live.staticflickr.com/2142/2308056868_2f4e2638a9_c.jpg" alt="Minetti — photo 4/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2307250905"><img src="https://live.staticflickr.com/2041/2307250905_f3548cb50c.jpg" alt="Minetti — photo 5/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308056486"><img src="https://live.staticflickr.com/3116/2308056486_9f976cf55c.jpg" alt="Minetti — photo 6/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2307250447"><img src="https://live.staticflickr.com/2014/2307250447_8741a246a2.jpg" alt="Minetti — photo 7/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2307250293"><img src="https://live.staticflickr.com/2295/2307250293_33664eabfa.jpg" alt="Minetti — photo 8/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2307250101"><img src="https://live.staticflickr.com/2032/2307250101_0ab1cf8239.jpg" alt="Minetti — photo 9/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2307249887"><img src="https://live.staticflickr.com/2076/2307249887_69b9337777.jpg" alt="Minetti — photo 10/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308055380"><img src="https://live.staticflickr.com/3036/2308055380_4d08b96466.jpg" alt="Minetti — photo 11/11" loading="lazy" decoding="async"></figure>
+      <button class="nav prev" type="button" aria-label="前へ / Précédent">‹</button>
+      <button class="nav next" type="button" aria-label="次へ / Suivant">›</button>
     </div>
-    <button class="nav prev" type="button" aria-label="前へ / Précédent">‹</button>
-    <button class="nav next" type="button" aria-label="次へ / Suivant">›</button>
-    <p class="count" aria-live="polite">1 / 11</p>
+    <div class="dots"><button type="button" class="dot" aria-label="1 / 11"></button><button type="button" class="dot" aria-label="2 / 11"></button><button type="button" class="dot" aria-label="3 / 11"></button><button type="button" class="dot" aria-label="4 / 11"></button><button type="button" class="dot" aria-label="5 / 11"></button><button type="button" class="dot" aria-label="6 / 11"></button><button type="button" class="dot" aria-label="7 / 11"></button><button type="button" class="dot" aria-label="8 / 11"></button><button type="button" class="dot" aria-label="9 / 11"></button><button type="button" class="dot" aria-label="10 / 11"></button><button type="button" class="dot" aria-label="11 / 11"></button></div>
   </div>
   <p class="more"><a class="btn" href="https://www.flickr.com/photos/kcecilek/albums/72157612703350419/with/49939182946" target="_blank" rel="noopener">写真をもっと見る / <span lang="fr">Voir plus de photos</span></a></p>
 
@@ -110,20 +117,20 @@
   <p class="fr" lang="fr"><span class="tag">FR</span>Théâtre, d'après le roman d'Amos Tutuola, mis en scène par Philippe Adrien, présenté en 2002 au Théâtre de la Tempête, à Paris. Cécile en a fait les masques.</p>
   <p class="link"><a href="https://lesarchivesduspectacle.net/p/2927-Philippe-Adrien">Les Archives du spectacle — Philippe Adrien</a></p>
   <div class="gallery" role="region" aria-roledescription="carousel" aria-label="L'Ivrogne dans la brousse — 写真 / photos" tabindex="0">
-    <div class="track">
-<figure class="slide" id="2307255505"><img src="https://live.staticflickr.com/2234/2307255505_2c0e0489b6.jpg" alt="L'Ivrogne dans la brousse — photo 1/9" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2307255271"><img src="https://live.staticflickr.com/2232/2307255271_dacde4d436_c.jpg" alt="L'Ivrogne dans la brousse — photo 2/9" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2308060796"><img src="https://live.staticflickr.com/2394/2308060796_87a0eede5d.jpg" alt="L'Ivrogne dans la brousse — photo 3/9" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2308060160"><img src="https://live.staticflickr.com/3186/2308060160_b0ce376014.jpg" alt="L'Ivrogne dans la brousse — photo 4/9" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2308060036"><img src="https://live.staticflickr.com/2069/2308060036_4b6d3059ac.jpg" alt="L'Ivrogne dans la brousse — photo 5/9" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2308059880"><img src="https://live.staticflickr.com/3099/2308059880_465bd867d2.jpg" alt="L'Ivrogne dans la brousse — photo 6/9" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2308059560"><img src="https://live.staticflickr.com/3142/2308059560_7bb080b7fd.jpg" alt="L'Ivrogne dans la brousse — photo 7/9" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2308059344"><img src="https://live.staticflickr.com/2398/2308059344_0ddf55de69_c.jpg" alt="L'Ivrogne dans la brousse — photo 8/9" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="2308059162"><img src="https://live.staticflickr.com/3006/2308059162_9dddcd7506_c.jpg" alt="L'Ivrogne dans la brousse — photo 9/9" loading="lazy" decoding="async"></figure>
+    <div class="stage">
+      <figure class="slide" id="2307255505"><img src="https://live.staticflickr.com/2234/2307255505_2c0e0489b6.jpg" alt="L'Ivrogne dans la brousse — photo 1/9" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2307255271"><img src="https://live.staticflickr.com/2232/2307255271_dacde4d436_c.jpg" alt="L'Ivrogne dans la brousse — photo 2/9" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308060796"><img src="https://live.staticflickr.com/2394/2308060796_87a0eede5d.jpg" alt="L'Ivrogne dans la brousse — photo 3/9" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308060160"><img src="https://live.staticflickr.com/3186/2308060160_b0ce376014.jpg" alt="L'Ivrogne dans la brousse — photo 4/9" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308060036"><img src="https://live.staticflickr.com/2069/2308060036_4b6d3059ac.jpg" alt="L'Ivrogne dans la brousse — photo 5/9" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308059880"><img src="https://live.staticflickr.com/3099/2308059880_465bd867d2.jpg" alt="L'Ivrogne dans la brousse — photo 6/9" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308059560"><img src="https://live.staticflickr.com/3142/2308059560_7bb080b7fd.jpg" alt="L'Ivrogne dans la brousse — photo 7/9" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308059344"><img src="https://live.staticflickr.com/2398/2308059344_0ddf55de69_c.jpg" alt="L'Ivrogne dans la brousse — photo 8/9" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308059162"><img src="https://live.staticflickr.com/3006/2308059162_9dddcd7506_c.jpg" alt="L'Ivrogne dans la brousse — photo 9/9" loading="lazy" decoding="async"></figure>
+      <button class="nav prev" type="button" aria-label="前へ / Précédent">‹</button>
+      <button class="nav next" type="button" aria-label="次へ / Suivant">›</button>
     </div>
-    <button class="nav prev" type="button" aria-label="前へ / Précédent">‹</button>
-    <button class="nav next" type="button" aria-label="次へ / Suivant">›</button>
-    <p class="count" aria-live="polite">1 / 9</p>
+    <div class="dots"><button type="button" class="dot" aria-label="1 / 9"></button><button type="button" class="dot" aria-label="2 / 9"></button><button type="button" class="dot" aria-label="3 / 9"></button><button type="button" class="dot" aria-label="4 / 9"></button><button type="button" class="dot" aria-label="5 / 9"></button><button type="button" class="dot" aria-label="6 / 9"></button><button type="button" class="dot" aria-label="7 / 9"></button><button type="button" class="dot" aria-label="8 / 9"></button><button type="button" class="dot" aria-label="9 / 9"></button></div>
   </div>
   <p class="more"><a class="btn" href="https://www.flickr.com/photos/kcecilek/albums/72157612703326649/" target="_blank" rel="noopener">写真をもっと見る / <span lang="fr">Voir plus de photos</span></a></p>
 
@@ -132,19 +139,19 @@
   <p class="fr" lang="fr"><span class="tag">FR</span>Théâtre équestre de Bartabas (Zingaro), créé à Aubervilliers en novembre 2011, inspiré de la fête mexicaine des morts : les squelettes, les calacas, en sont les héros. Cécile a fait les masques.</p>
   <p class="link"><a href="https://eshop.bartabas.fr/produit/program-calacas/?lang=en">Théâtre équestre Zingaro — programme Calacas</a></p>
   <div class="gallery" role="region" aria-roledescription="carousel" aria-label="Calacas — 写真 / photos" tabindex="0">
-    <div class="track">
-<figure class="slide" id="6744512281"><img src="https://live.staticflickr.com/7155/6744512281_a0cace42c0_c.jpg" alt="Calacas — photo 1/8" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="6744826721"><img src="https://live.staticflickr.com/7021/6744826721_e5a145598d.jpg" alt="Calacas — photo 2/8" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="6744847119"><img src="https://live.staticflickr.com/7154/6744847119_0fc65444f6_c.jpg" alt="Calacas — photo 3/8" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="6744858351"><img src="https://live.staticflickr.com/7006/6744858351_0c9dcba0e1_c.jpg" alt="Calacas — photo 4/8" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="6744862423"><img src="https://live.staticflickr.com/7022/6744862423_e4023d3fc4.jpg" alt="Calacas — photo 5/8" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="6744876901"><img src="https://live.staticflickr.com/7142/6744876901_e12ff61839.jpg" alt="Calacas — photo 6/8" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="6744881327"><img src="https://live.staticflickr.com/7171/6744881327_c1d2cc822c.jpg" alt="Calacas — photo 7/8" loading="lazy" decoding="async"></figure>
-<figure class="slide" id="6744927283"><img src="https://live.staticflickr.com/7004/6744927283_506c38c373_z.jpg" alt="Calacas — photo 8/8" loading="lazy" decoding="async"></figure>
+    <div class="stage">
+      <figure class="slide" id="6744512281"><img src="https://live.staticflickr.com/7155/6744512281_a0cace42c0_c.jpg" alt="Calacas — photo 1/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="6744826721"><img src="https://live.staticflickr.com/7021/6744826721_e5a145598d.jpg" alt="Calacas — photo 2/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="6744847119"><img src="https://live.staticflickr.com/7154/6744847119_0fc65444f6_c.jpg" alt="Calacas — photo 3/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="6744858351"><img src="https://live.staticflickr.com/7006/6744858351_0c9dcba0e1_c.jpg" alt="Calacas — photo 4/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="6744862423"><img src="https://live.staticflickr.com/7022/6744862423_e4023d3fc4.jpg" alt="Calacas — photo 5/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="6744876901"><img src="https://live.staticflickr.com/7142/6744876901_e12ff61839.jpg" alt="Calacas — photo 6/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="6744881327"><img src="https://live.staticflickr.com/7171/6744881327_c1d2cc822c.jpg" alt="Calacas — photo 7/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="6744927283"><img src="https://live.staticflickr.com/7004/6744927283_506c38c373_z.jpg" alt="Calacas — photo 8/8" loading="lazy" decoding="async"></figure>
+      <button class="nav prev" type="button" aria-label="前へ / Précédent">‹</button>
+      <button class="nav next" type="button" aria-label="次へ / Suivant">›</button>
     </div>
-    <button class="nav prev" type="button" aria-label="前へ / Précédent">‹</button>
-    <button class="nav next" type="button" aria-label="次へ / Suivant">›</button>
-    <p class="count" aria-live="polite">1 / 8</p>
+    <div class="dots"><button type="button" class="dot" aria-label="1 / 8"></button><button type="button" class="dot" aria-label="2 / 8"></button><button type="button" class="dot" aria-label="3 / 8"></button><button type="button" class="dot" aria-label="4 / 8"></button><button type="button" class="dot" aria-label="5 / 8"></button><button type="button" class="dot" aria-label="6 / 8"></button><button type="button" class="dot" aria-label="7 / 8"></button><button type="button" class="dot" aria-label="8 / 8"></button></div>
   </div>
   <p class="more"><a class="btn" href="https://www.flickr.com/photos/kcecilek/albums/72157628986631787/with/6744908615" target="_blank" rel="noopener">写真をもっと見る / <span lang="fr">Voir plus de photos</span></a></p>
 
@@ -160,18 +167,28 @@
 </main>
 <script>
 document.querySelectorAll(".gallery").forEach(function(g){
-  var t=g.querySelector(".track"), s=t.children, n=s.length, c=g.querySelector(".count"),
-      pv=g.querySelector(".prev"), nx=g.querySelector(".next");
-  function cur(){ return Math.round(t.scrollLeft/t.clientWidth); }
-  function go(i){ i=Math.max(0,Math.min(n-1,i)); t.scrollTo({left:i*t.clientWidth}); }
-  function upd(){ var i=cur(); c.textContent=(i+1)+" / "+n; pv.disabled=i===0; nx.disabled=i===n-1; }
-  pv.onclick=function(){ go(cur()-1); }; nx.onclick=function(){ go(cur()+1); };
-  t.addEventListener("scroll",function(){ window.requestAnimationFrame(upd); },{passive:true});
+  var s=g.querySelectorAll(".slide"), d=g.querySelectorAll(".dot"), n=s.length, i=0,
+      st=g.querySelector(".stage"), pv=g.querySelector(".prev"), nx=g.querySelector(".next");
+  function pre(k){ var im=s[(k+n)%n].querySelector("img"); if(im){ var p=new Image(); p.src=im.src; } }
+  function show(k){
+    i=(k+n)%n;
+    s.forEach(function(e,j){ e.classList.toggle("on",j===i); });
+    d.forEach(function(e,j){ if(j===i) e.setAttribute("aria-current","true"); else e.removeAttribute("aria-current"); });
+    pre(i+1); pre(i-1);
+  }
+  pv.onclick=function(){ show(i-1); }; nx.onclick=function(){ show(i+1); };
+  d.forEach(function(e,j){ e.onclick=function(){ show(j); }; });
   g.addEventListener("keydown",function(e){
-    if(e.key==="ArrowLeft"){ go(cur()-1); e.preventDefault(); }
-    if(e.key==="ArrowRight"){ go(cur()+1); e.preventDefault(); }
+    if(e.key==="ArrowLeft"){ show(i-1); e.preventDefault(); }
+    if(e.key==="ArrowRight"){ show(i+1); e.preventDefault(); }
   });
-  upd();
+  var x0=null;
+  st.addEventListener("touchstart",function(e){ x0=e.touches[0].clientX; },{passive:true});
+  st.addEventListener("touchend",function(e){
+    if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>40) show(dx<0?i+1:i-1);
+  },{passive:true});
+  show(0);
 });
 </script>
 </body>
