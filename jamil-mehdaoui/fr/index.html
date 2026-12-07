@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jamil Mehdaoui — Artiste numérique</title>
+<meta name="description" content="Jamil Mehdaoui, artiste numérique installé à Paris : Re-Plicare, Quill VR, AI's Shadow, Dispolyphonie.">
+<style>
+  :root { --ink:#1c1b1a; --muted:#6b6560; --line:#d9d3cb; --bg:#faf8f5; --accent:#7a2e22; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:17px/1.75 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 4rem 1.4rem 5rem; }
+  h1 { font-size: 2.2rem; line-height:1.25; margin:0 0 .5rem; font-weight:600; letter-spacing:.02em; }
+  .sub { color:var(--accent); margin:0 0 2.4rem; letter-spacing:.12em; font-size:.9rem; font-family:system-ui,sans-serif; text-transform:uppercase; }
+  h2 { font-size:1.5rem; line-height:1.35; margin:4rem 0 1rem; padding-top:1.6rem; border-top:1px solid var(--line); font-weight:600; }
+  h2 small { color:var(--muted); font-weight:400; font-size:1rem; }
+  p { margin:.6rem 0; }
+  .fr { color:#3d3935; font-family: Georgia,"Times New Roman",serif; font-size:.97rem; }
+  .tag { display:inline-block; min-width:2rem; margin-right:.5rem; font-size:.72rem; letter-spacing:.08em;
+         color:var(--accent); font-family: system-ui,sans-serif; font-weight:600; }
+  .link { font-size:.85rem; font-family: system-ui,sans-serif; margin-top:.4rem; }
+  a { color:var(--accent); text-underline-offset:3px; }
+  .more { margin:1.3rem 0 0; text-align:center; }
+  a.btn { display:inline-block; padding:.5rem 1.1rem; border:1px solid var(--accent); border-radius:2px;
+          font:.85rem/1.4 system-ui,sans-serif; text-decoration:none; color:var(--accent); background:transparent; }
+  a.btn:hover, a.btn:focus-visible { background:var(--accent); color:#fff; }
+  .cartouche { display:grid; grid-template-columns:max-content 1fr; gap:.15rem 1.2rem; margin:1rem 0 1.4rem; padding:1rem 1.2rem;
+               background:#fff; border:1px solid var(--line); border-left:3px solid var(--accent); font:.85rem/1.55 system-ui,sans-serif; }
+  .cartouche dt { color:var(--muted); font-size:.74rem; letter-spacing:.04em; padding-top:.1rem; }
+  .cartouche dd { margin:0 0 .45rem; color:var(--ink); }
+  .cartouche dd [lang="fr"] { color:#3d3935; }
+  .cartouche dd.video a { font-weight:600; }
+  .cartouche dd.video a::before { content:"▶ "; font-size:.8em; }
+  @media (max-width:36rem) { .cartouche { grid-template-columns:1fr; gap:0; } .cartouche dt { padding-top:.3rem; } }
+  .vids { display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; margin-top:1.8rem; }
+  .vids .vid { margin:0; }
+  @media (max-width:46rem) { .vids { grid-template-columns:1fr; } }
+  .vid { margin:1.8rem 0 0; }
+  .frame { position:relative; aspect-ratio:16/9; background:#000; box-shadow:0 1px 3px rgba(40,25,15,.12),0 10px 28px rgba(40,25,15,.2); }
+  .frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .vcap { margin:.7rem 0 0; font:.82rem/1.5 system-ui,sans-serif; color:var(--muted); text-align:center; }
+  .gallery { margin:1.6rem 0 0; }
+  .stage { position:relative; display:flex; justify-content:center; align-items:center; min-height:10rem; padding:.6rem 0 1rem; touch-action:pan-y; }
+  .slide { display:none; margin:0; }
+  .slide.on { display:block; animation:fade .35s ease; }
+  .slide img { display:block; max-width:100%; max-height:min(78vh,44rem); width:auto; height:auto; margin:0 auto; box-shadow:0 1px 3px rgba(40,25,15,.12),0 10px 28px rgba(40,25,15,.2); }
+  @keyframes fade { from { opacity:0; } to { opacity:1; } }
+  .nav { position:absolute; top:calc(50% - .2rem); transform:translateY(-50%); width:2.8rem; height:2.8rem; border:0; border-radius:50%;
+         background:rgba(255,255,255,.82); color:var(--ink); font:1.9rem/1 system-ui,sans-serif; cursor:pointer; padding:0 0 .25rem;
+         box-shadow:0 1px 6px rgba(0,0,0,.18); transition:background .15s,color .15s; z-index:2; }
+  .nav:hover, .nav:focus-visible { background:var(--accent); color:#fff; outline:none; }
+  .prev { left:.7rem; } .next { right:.7rem; }
+  .dots { display:flex; justify-content:center; flex-wrap:wrap; gap:.15rem; margin-top:.7rem; }
+  .dot { width:1.5rem; height:1.5rem; padding:0; border:0; background:none; cursor:pointer; position:relative; }
+  .dot::after { content:""; position:absolute; left:50%; top:50%; width:.55rem; height:.55rem; margin:-.275rem 0 0 -.275rem; border-radius:50%; background:#c9c1b6; transition:background .2s,transform .2s; }
+  .dot:hover::after { background:#a89d90; }
+  .dot[aria-current="true"]::after { background:var(--accent); transform:scale(1.3); }
+  .dot:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; border-radius:50%; }
+  @media (prefers-reduced-motion:reduce) { .slide.on { animation:none; } }
+  @media (max-width:36rem) { .nav { width:2.3rem; height:2.3rem; font-size:1.6rem; } .prev { left:.4rem; } .next { right:.4rem; } }
+  .back { margin:0 0 2rem; font:.82rem/1.4 system-ui,sans-serif; } .back a { text-decoration:none; } .back a:hover, .back a:focus-visible { text-decoration:underline; }
+  .back { margin:0 0 2rem; font:.82rem/1.4 system-ui,sans-serif; } .back a { text-decoration:none; } .back a:hover, .back a:focus-visible { text-decoration:underline; }
+  figure.poster { margin:1.6rem auto 0; max-width:30rem; }
+  figure.poster img { display:block; width:100%; height:auto; box-shadow:0 1px 3px rgba(40,25,15,.12),0 10px 28px rgba(40,25,15,.2); }
+  footer { margin-top:3.5rem; padding-top:1.2rem; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; font-family:system-ui,sans-serif; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin:0 0 2rem; }
+  .top .back { margin:0; }
+  .top a.btn.lang { margin:0; padding:.3rem .9rem; font-size:.8rem; }
+  body { font-family:Georgia,"Times New Roman",serif; }
+</style>
+<link rel="alternate" hreflang="ja" href="../">
+</head>
+<body>
+<main>
+  <div class="top">
+    <p class="back"><a href="../../duo/fr/">← Cécile Kretschmar · Jamil Mehdaoui</a></p>
+    <a class="btn lang" href="../" hreflang="ja" lang="ja">日本語</a>
+  </div>
+  <h1>Jamil Mehdaoui</h1>
+  <p class="sub">Artiste numérique</p>
+
+    <p>Artiste numérique et architecte de formation, installé à Paris. Mon travail met l'art à l'épreuve de l'émergence de nouvelles technologies : impression 3D, réalité virtuelle, intelligence artificielle. Voici quatre de mes travaux.</p>
+
+  <h2>Re-Plicare <small>/ 2024</small></h2>
+  <section class="piece">
+      <p>En septembre 2024, pendant deux mois de résidence à Arts Itoya (Takeo Onsen, Saga), des photo-reliefs : lanternes de sanctuaire, bonsaï, sculptures, onsen historique, scannés au smartphone puis reproduits en terre par une imprimante 3D grand public. Ni copie ni fac-similé : une interprétation, l'empreinte numérique traduite en matière.</p>
+  <p>Technique volontairement basse : un iPhone, une imprimante grand public, un logiciel qui résiste. La définition est basse, les échecs nombreux, et c'est précisément le propos.</p>
+  </section>
+  <figure class="poster"><img src="../images/re-plicare.jpg" alt="Re-Plicare — photo-reliefs en terre" loading="lazy" decoding="async"></figure>
+  <div class="vid">
+    <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/YYnrnfb3Lg4" title="Re-Plicare" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p class="vcap">▶ Vidéo — <a href="https://www.youtube.com/watch?v=YYnrnfb3Lg4" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <section class="piece fiche">
+    <dl class="cartouche">
+      <dt>Genre</dt>
+      <dd>Impression 3D de terre</dd>
+      <dt>Lieu</dt>
+      <dd>Arts Itoya, Takeo Onsen (Saga)</dd>
+      <dt>Avec</dt>
+      <dd>four Takekoba, Takeo</dd>
+      <dt>Année</dt>
+      <dd>septembre 2024</dd>
+    </dl>
+  </section>
+
+  <h2>Quill VR <small>/ 2017 – 2025</small></h2>
+  <section class="piece">
+      <p>Le passage de l'architecture à la réalité virtuelle prolonge une même question : comment un espace construit produit-il une atmosphère ? Ni codage ni modélisation 3D classique : une production directe dans l'immersion, la démarche d'un peintre appliquée à l'espace volumétrique.</p>
+  <p>Avec Quill, outil d'illustration détourné pour construire des espaces, un corpus d'environnements depuis 2017 : 495 œuvres cataloguées en ligne.</p>
+  </section>
+  <figure class="poster"><img src="../images/quill.jpg" alt="Quill VR — environnements peints en réalité virtuelle" loading="lazy" decoding="async"></figure>
+  <section class="piece fiche">
+    <dl class="cartouche">
+      <dt>Genre</dt>
+      <dd>Peinture en réalité virtuelle</dd>
+      <dt>Année</dt>
+      <dd>2017 – 2025</dd>
+      <dt>Liens</dt>
+      <dd><a href="https://ja1000m.github.io/catalogue-quill-vr/" target="_blank" rel="noopener">Catalogue en ligne</a><br><a href="https://ja1000m.github.io/catalogue-quill-vr/catalogue.html" target="_blank" rel="noopener">Les œuvres par année</a><br><a href="https://ja1000m.github.io/catalogue-quill-vr/immersif.html" target="_blank" rel="noopener">Constellation immersive</a><br><a href="https://ja1000m.github.io/catalogue-quill-vr/reseau.html" target="_blank" rel="noopener">DeepDive: Emerging Realms (30 espaces, dans un navigateur)</a><br><a href="https://ja1000m.github.io/catalogue-quill-vr/portfolio.html" target="_blank" rel="noopener">Portfolio VR, casque requis</a></dd>
+    </dl>
+  </section>
+
+  <h2>AI's Shadow <small>/ 2025 —</small></h2>
+  <section class="piece">
+      <p>Une revue multimédia bilingue FR/EN sur Substack, qui traite l'intelligence artificielle comme un territoire à traverser, ni outil ni menace. Plus de quatre-vingts publications depuis 2025 : textes, images génératives, films courts, pièces sonores, réalisés avec les systèmes d'IA qu'elle interroge.</p>
+  <p>Une figure revient, le Stalker, qui suit les ombres et les angles morts de ces systèmes.</p>
+  </section>
+  <figure class="poster"><img src="../images/ais-shadow.jpg" alt="AI's Shadow" loading="lazy" decoding="async"></figure>
+  <section class="piece fiche">
+    <dl class="cartouche">
+      <dt>Genre</dt>
+      <dd>Revue multimédia bilingue</dd>
+      <dt>Année</dt>
+      <dd>depuis 2025, en cours</dd>
+      <dt>Lien</dt>
+      <dd><a href="https://aishadow.substack.com/" target="_blank" rel="noopener">aishadow.substack.com</a></dd>
+    </dl>
+  </section>
+
+  <h2>Dispolyphonie <small>/ 2025</small></h2>
+  <section class="piece">
+      <p>Film expérimental de 5 min 32, sans protagoniste ni récit stable. Le Stalker traverse foules, marchés et flux collectifs, en quête non d'une machine mais de l'empreinte structurelle de l'IA dans le comportement des systèmes. Gare du Nord, marché aux poissons de Séoul, foules en miroir, glitchs. Un film non pas écrit mais traversé.</p>
+  <p>Finaliste de l'AIMF (AI Media Festival) et de l'Africa AI Creativity Week &amp; Awards (2026).</p>
+  </section>
+  <figure class="poster"><img src="../images/dispolyphonie.jpg" alt="Dispolyphonie" loading="lazy" decoding="async"></figure>
+  <div class="vid">
+    <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/YEy0wp7y9Hk" title="Dispolyphonie" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p class="vcap">▶ Le film — <a href="https://www.youtube.com/watch?v=YEy0wp7y9Hk" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+  <section class="piece fiche">
+    <dl class="cartouche">
+      <dt>Genre</dt>
+      <dd>Film expérimental (5 min 32)</dd>
+      <dt>Année</dt>
+      <dd>2025</dd>
+      <dt>Lien</dt>
+      <dd><a href="https://dispolyphonie.carrd.co" target="_blank" rel="noopener">Page du film</a></dd>
+    </dl>
+  </section>
+
+  <footer>
+    <p>Contact : <a href="mailto:j.mehdaoui@gmail.com">j.mehdaoui@gmail.com</a></p>
+  </footer>
+</main>
+</body>
+</html>

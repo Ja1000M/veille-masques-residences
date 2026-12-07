@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cécile Kretschmar · Jamil Mehdaoui</title>
+<meta name="description" content="Le travail de Cécile Kretschmar (factrice de masques) et de Jamil Mehdaoui (artiste numérique).">
+<style>
+  :root { --ink:#1c1b1a; --muted:#6b6560; --line:#d9d3cb; --bg:#faf8f5; --accent:#7a2e22; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:17px/1.75 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 4rem 1.4rem 5rem; }
+  h1 { font-size:2rem; line-height:1.3; margin:0 0 .5rem; font-weight:600; letter-spacing:.02em; }
+  .sub { color:var(--muted); margin:0 0 2.6rem; font-size:.95rem; }
+  .fr { color:#3d3935; font-family:Georgia,"Times New Roman",serif; }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; }
+  @media (max-width:40rem) { .cards { grid-template-columns:1fr; } }
+  a.card { display:block; padding:1.6rem 1.5rem; background:#fff; border:1px solid var(--line); border-left:3px solid var(--accent);
+           color:inherit; text-decoration:none; box-shadow:0 1px 3px rgba(40,25,15,.08); transition:box-shadow .2s, transform .2s; }
+  a.card:hover, a.card:focus-visible { box-shadow:0 8px 24px rgba(40,25,15,.18); transform:translateY(-2px); outline:none; }
+  .card h2 { font-size:1.35rem; margin:0 0 .2rem; font-weight:600; line-height:1.35; }
+  .card .role { color:var(--accent); font:.8rem/1.4 system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase; margin:0 0 1rem; }
+  .card p { margin:.4rem 0; font-size:.95rem; line-height:1.65; }
+  .card .go { margin-top:1.2rem; color:var(--accent); font:.85rem/1.4 system-ui,sans-serif; }
+  footer { margin-top:3.5rem; padding-top:1.2rem; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; font-family:system-ui,sans-serif; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin:0 0 2rem; }
+  .top .back { margin:0; }
+  .top a.btn.lang { margin:0; padding:.3rem .9rem; font-size:.8rem; }
+  body { font-family:Georgia,"Times New Roman",serif; }
+</style>
+<link rel="alternate" hreflang="ja" href="../">
+</head>
+<body>
+<main>
+  <div class="top">
+    <span></span>
+    <a class="btn lang" href="../" hreflang="ja" lang="ja">日本語</a>
+  </div>
+  <h1>Cécile Kretschmar<br>Jamil Mehdaoui</h1>
+  <p>Le travail de chacun.</p>
+
+  <div class="cards" style="margin-top:2rem">
+    <a class="card" href="../../cecile-kretschmar/fr/">
+      <h2>Cécile Kretschmar</h2>
+      <p class="role">Factrice de masques</p>
+      <p>Masques pour le théâtre, l'opéra et le cinéma.</p>
+      <p class="go">Ouvrir →</p>
+    </a>
+    <a class="card" href="../../jamil-mehdaoui/fr/">
+      <h2>Jamil Mehdaoui</h2>
+      <p class="role">Artiste numérique</p>
+      <p>Réalité virtuelle, impression 3D, intelligence artificielle.</p>
+      <p class="go">Ouvrir →</p>
+    </a>
+  </div>
+
+  <footer>Paris</footer>
+</main>
+</body>
+</html>

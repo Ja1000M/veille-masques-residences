@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cécile Kretschmar — Factrice de masques</title>
+<meta name="description" content="Cécile Kretschmar, factrice de masques pour le théâtre, l'opéra et le cinéma.">
+<style>
+  :root { --ink:#1c1b1a; --muted:#6b6560; --line:#d9d3cb; --bg:#faf8f5; --accent:#7a2e22; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:17px/1.75 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 4rem 1.4rem 5rem; }
+  h1 { font-size: 2.2rem; line-height:1.25; margin:0 0 .5rem; font-weight:600; letter-spacing:.02em; }
+  .sub { color:var(--accent); margin:0 0 2.4rem; letter-spacing:.12em; font-size:.9rem; font-family:system-ui,sans-serif; text-transform:uppercase; }
+  h2 { font-size:1.5rem; line-height:1.35; margin:4rem 0 1rem; padding-top:1.6rem; border-top:1px solid var(--line); font-weight:600; }
+  h2 small { color:var(--muted); font-weight:400; font-size:1rem; }
+  p { margin:.6rem 0; }
+  .fr { color:#3d3935; font-family: Georgia,"Times New Roman",serif; font-size:.97rem; }
+  .tag { display:inline-block; min-width:2rem; margin-right:.5rem; font-size:.72rem; letter-spacing:.08em;
+         color:var(--accent); font-family: system-ui,sans-serif; font-weight:600; }
+  .link { font-size:.85rem; font-family: system-ui,sans-serif; margin-top:.4rem; }
+  a { color:var(--accent); text-underline-offset:3px; }
+  .more { margin:1.3rem 0 0; text-align:center; }
+  a.btn { display:inline-block; padding:.5rem 1.1rem; border:1px solid var(--accent); border-radius:2px;
+          font:.85rem/1.4 system-ui,sans-serif; text-decoration:none; color:var(--accent); background:transparent; }
+  a.btn:hover, a.btn:focus-visible { background:var(--accent); color:#fff; }
+  .cartouche { display:grid; grid-template-columns:max-content 1fr; gap:.15rem 1.2rem; margin:1rem 0 1.4rem; padding:1rem 1.2rem;
+               background:#fff; border:1px solid var(--line); border-left:3px solid var(--accent); font:.85rem/1.55 system-ui,sans-serif; }
+  .cartouche dt { color:var(--muted); font-size:.74rem; letter-spacing:.04em; padding-top:.1rem; }
+  .cartouche dd { margin:0 0 .45rem; color:var(--ink); }
+  .cartouche dd [lang="fr"] { color:#3d3935; }
+  .cartouche dd.video a { font-weight:600; }
+  .cartouche dd.video a::before { content:"▶ "; font-size:.8em; }
+  @media (max-width:36rem) { .cartouche { grid-template-columns:1fr; gap:0; } .cartouche dt { padding-top:.3rem; } }
+  .vids { display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; margin-top:1.8rem; }
+  .vids .vid { margin:0; }
+  @media (max-width:46rem) { .vids { grid-template-columns:1fr; } }
+  .vid { margin:1.8rem 0 0; }
+  .frame { position:relative; aspect-ratio:16/9; background:#000; box-shadow:0 1px 3px rgba(40,25,15,.12),0 10px 28px rgba(40,25,15,.2); }
+  .frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .vcap { margin:.7rem 0 0; font:.82rem/1.5 system-ui,sans-serif; color:var(--muted); text-align:center; }
+  .gallery { margin:1.6rem 0 0; }
+  .stage { position:relative; display:flex; justify-content:center; align-items:center; min-height:10rem; padding:.6rem 0 1rem; touch-action:pan-y; }
+  .slide { display:none; margin:0; }
+  .slide.on { display:block; animation:fade .35s ease; }
+  .slide img { display:block; max-width:100%; max-height:min(78vh,44rem); width:auto; height:auto; margin:0 auto; box-shadow:0 1px 3px rgba(40,25,15,.12),0 10px 28px rgba(40,25,15,.2); }
+  @keyframes fade { from { opacity:0; } to { opacity:1; } }
+  .nav { position:absolute; top:calc(50% - .2rem); transform:translateY(-50%); width:2.8rem; height:2.8rem; border:0; border-radius:50%;
+         background:rgba(255,255,255,.82); color:var(--ink); font:1.9rem/1 system-ui,sans-serif; cursor:pointer; padding:0 0 .25rem;
+         box-shadow:0 1px 6px rgba(0,0,0,.18); transition:background .15s,color .15s; z-index:2; }
+  .nav:hover, .nav:focus-visible { background:var(--accent); color:#fff; outline:none; }
+  .prev { left:.7rem; } .next { right:.7rem; }
+  .dots { display:flex; justify-content:center; flex-wrap:wrap; gap:.15rem; margin-top:.7rem; }
+  .dot { width:1.5rem; height:1.5rem; padding:0; border:0; background:none; cursor:pointer; position:relative; }
+  .dot::after { content:""; position:absolute; left:50%; top:50%; width:.55rem; height:.55rem; margin:-.275rem 0 0 -.275rem; border-radius:50%; background:#c9c1b6; transition:background .2s,transform .2s; }
+  .dot:hover::after { background:#a89d90; }
+  .dot[aria-current="true"]::after { background:var(--accent); transform:scale(1.3); }
+  .dot:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; border-radius:50%; }
+  @media (prefers-reduced-motion:reduce) { .slide.on { animation:none; } }
+  @media (max-width:36rem) { .nav { width:2.3rem; height:2.3rem; font-size:1.6rem; } .prev { left:.4rem; } .next { right:.4rem; } }
+  .back { margin:0 0 2rem; font:.82rem/1.4 system-ui,sans-serif; } .back a { text-decoration:none; } .back a:hover, .back a:focus-visible { text-decoration:underline; }
+  footer { margin-top:3.5rem; padding-top:1.2rem; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; font-family:system-ui,sans-serif; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin:0 0 2rem; }
+  .top .back { margin:0; }
+  .top a.btn.lang { margin:0; padding:.3rem .9rem; font-size:.8rem; }
+  body { font-family:Georgia,"Times New Roman",serif; }
+</style>
+<link rel="alternate" hreflang="ja" href="../">
+</head>
+<body>
+<main>
+  <div class="top">
+    <p class="back"><a href="../../duo/fr/">← Cécile Kretschmar · Jamil Mehdaoui</a></p>
+    <a class="btn lang" href="../" hreflang="ja" lang="ja">日本語</a>
+  </div>
+  <h1>Cécile Kretschmar</h1>
+  <p class="sub">Factrice de masques</p>
+
+    <p>Cécile Kretschmar est factrice de masques et maquilleuse pour le théâtre, l'opéra et le cinéma en France. Active depuis 1986, elle a créé des masques pour 42 spectacles recensés. Voici sept d'entre eux.</p>
+
+  <h2>Au revoir là-haut <small>(2017)</small></h2>
+  <section class="piece">
+    <p>Dans le Paris d'après la Grande Guerre, Édouard, grièvement blessé au visage, se met à fabriquer des masques pour cacher sa blessure. Cécile a conçu et fabriqué les masques du film.</p>
+  </section>
+  <div class="gallery" role="region" aria-roledescription="carousel" aria-label="Au revoir là-haut — photos" tabindex="0">
+    <div class="stage">
+      <figure class="slide" id="26768023108"><img src="https://live.staticflickr.com/4664/26768023108_139094a290.jpg" alt="Au revoir là-haut — photo 1/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="26768034808"><img src="https://live.staticflickr.com/4795/26768034808_8fc2f579fb.jpg" alt="Au revoir là-haut — photo 2/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="39704950545"><img src="https://live.staticflickr.com/4714/39704950545_db17757c18.jpg" alt="Au revoir là-haut — photo 3/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="40600131921"><img src="https://live.staticflickr.com/4651/40600131921_880f14200d.jpg" alt="Au revoir là-haut — photo 4/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="38732995250"><img src="https://live.staticflickr.com/4723/38732995250_8defcea296_w.jpg" alt="Au revoir là-haut — photo 5/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="38732996060"><img src="https://live.staticflickr.com/4661/38732996060_7235513392_z.jpg" alt="Au revoir là-haut — photo 6/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="25071553958"><img src="https://live.staticflickr.com/4600/25071553958_a77bb5a86b_z.jpg" alt="Au revoir là-haut — photo 7/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="25071553598"><img src="https://live.staticflickr.com/4732/25071553598_027d223610_c.jpg" alt="Au revoir là-haut — photo 8/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="27165468359"><img src="https://live.staticflickr.com/4643/27165468359_b4de101d87_h.jpg" alt="Au revoir là-haut — photo 9/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="25071553438"><img src="https://live.staticflickr.com/4543/25071553438_5fe2765d6c_h.jpg" alt="Au revoir là-haut — photo 10/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="38732997400"><img src="https://live.staticflickr.com/4628/38732997400_de8576f508_w.jpg" alt="Au revoir là-haut — photo 11/11" loading="lazy" decoding="async"></figure>
+      <button class="nav prev" type="button" aria-label="Précédent">‹</button>
+      <button class="nav next" type="button" aria-label="Suivant">›</button>
+    </div>
+    <div class="dots"><button type="button" class="dot" aria-label="1 / 11"></button><button type="button" class="dot" aria-label="2 / 11"></button><button type="button" class="dot" aria-label="3 / 11"></button><button type="button" class="dot" aria-label="4 / 11"></button><button type="button" class="dot" aria-label="5 / 11"></button><button type="button" class="dot" aria-label="6 / 11"></button><button type="button" class="dot" aria-label="7 / 11"></button><button type="button" class="dot" aria-label="8 / 11"></button><button type="button" class="dot" aria-label="9 / 11"></button><button type="button" class="dot" aria-label="10 / 11"></button><button type="button" class="dot" aria-label="11 / 11"></button></div>
+  </div>
+  <p class="more"><a class="btn" href="https://www.flickr.com/photos/kcecilek/sets/72157661368955677/" target="_blank" rel="noopener">Voir plus de photos</a></p>
+  <div class="vid">
+    <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/4Lst66pETxA" title="Bande-annonce — Gaumont" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p class="vcap">▶ Bande-annonce — Gaumont — <a href="https://www.youtube.com/watch?v=4Lst66pETxA" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+
+  <section class="piece fiche">
+    <dl class="cartouche">
+      <dt>Genre</dt>
+      <dd>Cinéma (long métrage)</dd>
+      <dt>Réalisation</dt>
+      <dd>Albert Dupontel</dd>
+      <dt>Année</dt>
+      <dd>2017</dd>
+      <dt>Rôle de Cécile</dt>
+      <dd>Conception et fabrication des masques</dd>
+      <dt>Lien</dt>
+      <dd><a href="https://eiga.com/movie/89102" target="_blank" rel="noopener">eiga.com — Au revoir là-haut</a></dd>
+    </dl>
+  </section>
+
+  <h2>David et Jonathas <small>(2023)</small></h2>
+  <section class="piece">
+    <p>Tragédie biblique : en pleine guerre entre Israélites et Philistins, David et Jonathas, meilleurs amis, se retrouvent dans des camps ennemis. Cécile a créé les masques, les maquillages, les perruques et les coiffures.</p>
+  </section>
+  <div class="gallery" role="region" aria-roledescription="carousel" aria-label="David et Jonathas — photos" tabindex="0">
+    <div class="stage">
+      <figure class="slide" id="55694050651"><img src="https://live.staticflickr.com/65535/55694050651_deb4b8e64f_c.jpg" alt="David et Jonathas — photo 1/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55694050636"><img src="https://live.staticflickr.com/65535/55694050636_0efb5c7709_h.jpg" alt="David et Jonathas — photo 2/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55694050641"><img src="https://live.staticflickr.com/65535/55694050641_f77d2ba93b.jpg" alt="David et Jonathas — photo 3/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55694454330"><img src="https://live.staticflickr.com/65535/55694454330_269ce35bf0_h.jpg" alt="David et Jonathas — photo 4/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55694222344"><img src="https://live.staticflickr.com/65535/55694222344_13af0d5892_h.jpg" alt="David et Jonathas — photo 5/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55694050741"><img src="https://live.staticflickr.com/65535/55694050741_75a2f2903b_h.jpg" alt="David et Jonathas — photo 6/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55693049527"><img src="https://live.staticflickr.com/65535/55693049527_7f23ff7708.jpg" alt="David et Jonathas — photo 7/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55693049522"><img src="https://live.staticflickr.com/65535/55693049522_c6f34ba46d.jpg" alt="David et Jonathas — photo 8/8" loading="lazy" decoding="async"></figure>
+      <button class="nav prev" type="button" aria-label="Précédent">‹</button>
+      <button class="nav next" type="button" aria-label="Suivant">›</button>
+    </div>
+    <div class="dots"><button type="button" class="dot" aria-label="1 / 8"></button><button type="button" class="dot" aria-label="2 / 8"></button><button type="button" class="dot" aria-label="3 / 8"></button><button type="button" class="dot" aria-label="4 / 8"></button><button type="button" class="dot" aria-label="5 / 8"></button><button type="button" class="dot" aria-label="6 / 8"></button><button type="button" class="dot" aria-label="7 / 8"></button><button type="button" class="dot" aria-label="8 / 8"></button></div>
+  </div>
+  <p class="more"><a class="btn" href="https://www.flickr.com/photos/kcecilek/albums/72177720337259277" target="_blank" rel="noopener">Voir plus de photos</a></p>
+  <div class="vid">
+    <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/H6HSjMYnXog" title="Derrière les secrets des masques de l'opéra « David et Jonathas »" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p class="vcap">▶ Derrière les secrets des masques de l'opéra « David et Jonathas » — <a href="https://www.youtube.com/watch?v=H6HSjMYnXog" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+
+  <section class="piece fiche">
+    <dl class="cartouche">
+      <dt>Genre</dt>
+      <dd>Opéra (tragédie biblique)</dd>
+      <dt>Musique</dt>
+      <dd>Marc-Antoine Charpentier (1688)</dd>
+      <dt>Mise en scène</dt>
+      <dd>Jean Bellorini</dd>
+      <dt>Direction musicale</dt>
+      <dd>Sébastien Daucé, Ensemble Correspondances</dd>
+      <dt>Lieu</dt>
+      <dd>Théâtre de Caen (création). Tournée : Luxembourg, Nancy, Paris (Théâtre des Champs-Élysées), Lille</dd>
+      <dt>Année</dt>
+      <dd>création en novembre 2023, tournée en 2024</dd>
+      <dt>Rôle de Cécile</dt>
+      <dd>Masques, maquillages, perruques et coiffures</dd>
+      <dt>Lien</dt>
+      <dd><a href="https://theatre.caen.fr/sites/theatre/files/2023-11/programme_David_Jonathas.pdf" target="_blank" rel="noopener">Théâtre de Caen — programme (PDF)</a></dd>
+    </dl>
+  </section>
+
+  <h2>L'Ordre du jour <small>(2026)</small></h2>
+  <section class="piece">
+    <p>Le récit s'ouvre le 20 février 1933 : vingt-quatre grands patrons allemands, reçus par Göring et Hitler, financent la campagne du parti nazi. Quatre comédiens de la troupe y portent tour à tour des masques grotesques en papier mâché créés par Cécile.</p>
+  </section>
+  <div class="gallery" role="region" aria-roledescription="carousel" aria-label="L'Ordre du jour — photos" tabindex="0">
+    <div class="stage">
+      <figure class="slide" id="55694179964"><img src="https://live.staticflickr.com/65535/55694179964_57e49fdcf3_z.jpg" alt="L'Ordre du jour — photo 1/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55693006957"><img src="https://live.staticflickr.com/65535/55693006957_2a0b2a5ba3_z.jpg" alt="L'Ordre du jour — photo 2/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55693992391"><img src="https://live.staticflickr.com/65535/55693992391_c8d993e8f0_z.jpg" alt="L'Ordre du jour — photo 3/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55693992401"><img src="https://live.staticflickr.com/65535/55693992401_a78c8d6186_z.jpg" alt="L'Ordre du jour — photo 4/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55693006997"><img src="https://live.staticflickr.com/65535/55693006997_c13bedeee7_z.jpg" alt="L'Ordre du jour — photo 5/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55694412585"><img src="https://live.staticflickr.com/65535/55694412585_15c4408a84_z.jpg" alt="L'Ordre du jour — photo 6/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55694008236"><img src="https://live.staticflickr.com/65535/55694008236_56d209d4d5_z.jpg" alt="L'Ordre du jour — photo 7/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55694179989"><img src="https://live.staticflickr.com/65535/55694179989_14dc171bc6_z.jpg" alt="L'Ordre du jour — photo 8/8" loading="lazy" decoding="async"></figure>
+      <button class="nav prev" type="button" aria-label="Précédent">‹</button>
+      <button class="nav next" type="button" aria-label="Suivant">›</button>
+    </div>
+    <div class="dots"><button type="button" class="dot" aria-label="1 / 8"></button><button type="button" class="dot" aria-label="2 / 8"></button><button type="button" class="dot" aria-label="3 / 8"></button><button type="button" class="dot" aria-label="4 / 8"></button><button type="button" class="dot" aria-label="5 / 8"></button><button type="button" class="dot" aria-label="6 / 8"></button><button type="button" class="dot" aria-label="7 / 8"></button><button type="button" class="dot" aria-label="8 / 8"></button></div>
+  </div>
+  <p class="more"><a class="btn" href="https://www.flickr.com/photos/kcecilek/albums/72177720337089866" target="_blank" rel="noopener">Voir plus de photos</a></p>
+  <div class="vid">
+    <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/PCF4H5DXM5M" title="Bande-annonce — Comédie-Française" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p class="vcap">▶ Bande-annonce — Comédie-Française — <a href="https://www.youtube.com/watch?v=PCF4H5DXM5M" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+
+  <section class="piece fiche">
+    <dl class="cartouche">
+      <dt>Genre</dt>
+      <dd>Théâtre (adaptation d’un récit)</dd>
+      <dt>D'après</dt>
+      <dd>Éric Vuillard (prix Goncourt 2017)</dd>
+      <dt>Adaptation et mise en scène</dt>
+      <dd>Jean Bellorini</dd>
+      <dt>Lieu</dt>
+      <dd>Comédie-Française, Théâtre du Vieux-Colombier (Paris)</dd>
+      <dt>Année</dt>
+      <dd>du 25 mars au 3 mai 2026</dd>
+      <dt>Rôle de Cécile</dt>
+      <dd>Masques, maquillages et coiffures</dd>
+      <dt>Lien</dt>
+      <dd><a href="https://www.comedie-francaise.fr/en/2025-2026/lordre-du-jour" target="_blank" rel="noopener">Comédie-Française — L'Ordre du jour</a></dd>
+    </dl>
+  </section>
+
+  <h2>Minetti <small>(2002)</small></h2>
+  <section class="piece">
+    <p>Un vieil acteur emporte le masque de Lear fait pour lui par Ensor. Cécile a réalisé une série de masques inspirée d'une peinture de James Ensor.</p>
+  </section>
+  <div class="gallery" role="region" aria-roledescription="carousel" aria-label="Minetti — photos" tabindex="0">
+    <div class="stage">
+      <figure class="slide" id="2308057716"><img src="https://live.staticflickr.com/2385/2308057716_cd0bbbf664.jpg" alt="Minetti — photo 1/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308057510"><img src="https://live.staticflickr.com/3150/2308057510_92cbbebbc7.jpg" alt="Minetti — photo 2/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308057290"><img src="https://live.staticflickr.com/3102/2308057290_42c791a710.jpg" alt="Minetti — photo 3/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308056868"><img src="https://live.staticflickr.com/2142/2308056868_2f4e2638a9_c.jpg" alt="Minetti — photo 4/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2307250905"><img src="https://live.staticflickr.com/2041/2307250905_f3548cb50c.jpg" alt="Minetti — photo 5/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308056486"><img src="https://live.staticflickr.com/3116/2308056486_9f976cf55c.jpg" alt="Minetti — photo 6/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2307250447"><img src="https://live.staticflickr.com/2014/2307250447_8741a246a2.jpg" alt="Minetti — photo 7/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2307250293"><img src="https://live.staticflickr.com/2295/2307250293_33664eabfa.jpg" alt="Minetti — photo 8/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2307250101"><img src="https://live.staticflickr.com/2032/2307250101_0ab1cf8239.jpg" alt="Minetti — photo 9/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2307249887"><img src="https://live.staticflickr.com/2076/2307249887_69b9337777.jpg" alt="Minetti — photo 10/11" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308055380"><img src="https://live.staticflickr.com/3036/2308055380_4d08b96466.jpg" alt="Minetti — photo 11/11" loading="lazy" decoding="async"></figure>
+      <button class="nav prev" type="button" aria-label="Précédent">‹</button>
+      <button class="nav next" type="button" aria-label="Suivant">›</button>
+    </div>
+    <div class="dots"><button type="button" class="dot" aria-label="1 / 11"></button><button type="button" class="dot" aria-label="2 / 11"></button><button type="button" class="dot" aria-label="3 / 11"></button><button type="button" class="dot" aria-label="4 / 11"></button><button type="button" class="dot" aria-label="5 / 11"></button><button type="button" class="dot" aria-label="6 / 11"></button><button type="button" class="dot" aria-label="7 / 11"></button><button type="button" class="dot" aria-label="8 / 11"></button><button type="button" class="dot" aria-label="9 / 11"></button><button type="button" class="dot" aria-label="10 / 11"></button><button type="button" class="dot" aria-label="11 / 11"></button></div>
+  </div>
+  <p class="more"><a class="btn" href="https://www.flickr.com/photos/kcecilek/albums/72157612703350419/with/49939182946" target="_blank" rel="noopener">Voir plus de photos</a></p>
+  <section class="piece fiche">
+    <dl class="cartouche">
+      <dt>Genre</dt>
+      <dd>Théâtre</dd>
+      <dt>Texte</dt>
+      <dd>Thomas Bernhard</dd>
+      <dt>Mise en scène</dt>
+      <dd>Claudia Stavisky (avec Michel Bouquet)</dd>
+      <dt>Lieu</dt>
+      <dd>Théâtre des Célestins (Lyon)</dd>
+      <dt>Année</dt>
+      <dd>février 2002</dd>
+      <dt>Rôle de Cécile</dt>
+      <dd>Série de masques inspirée d’une peinture de James Ensor</dd>
+      <dt>Lien</dt>
+      <dd><a href="https://festival-avignon.com/en/edition-2002/programme/minetti-29119" target="_blank" rel="noopener">Festival d'Avignon 2002 — fiche Minetti</a></dd>
+    </dl>
+  </section>
+
+  <h2>L'Ivrogne dans la brousse <small>(2002)</small></h2>
+  <section class="piece">
+    <p>D'après le roman d'Amos Tutuola. Cécile en a fait les masques.</p>
+  </section>
+  <div class="gallery" role="region" aria-roledescription="carousel" aria-label="L'Ivrogne dans la brousse — photos" tabindex="0">
+    <div class="stage">
+      <figure class="slide" id="2307255505"><img src="https://live.staticflickr.com/2234/2307255505_2c0e0489b6.jpg" alt="L'Ivrogne dans la brousse — photo 1/9" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2307255271"><img src="https://live.staticflickr.com/2232/2307255271_dacde4d436_c.jpg" alt="L'Ivrogne dans la brousse — photo 2/9" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308060796"><img src="https://live.staticflickr.com/2394/2308060796_87a0eede5d.jpg" alt="L'Ivrogne dans la brousse — photo 3/9" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308060160"><img src="https://live.staticflickr.com/3186/2308060160_b0ce376014.jpg" alt="L'Ivrogne dans la brousse — photo 4/9" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308060036"><img src="https://live.staticflickr.com/2069/2308060036_4b6d3059ac.jpg" alt="L'Ivrogne dans la brousse — photo 5/9" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308059880"><img src="https://live.staticflickr.com/3099/2308059880_465bd867d2.jpg" alt="L'Ivrogne dans la brousse — photo 6/9" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308059560"><img src="https://live.staticflickr.com/3142/2308059560_7bb080b7fd.jpg" alt="L'Ivrogne dans la brousse — photo 7/9" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308059344"><img src="https://live.staticflickr.com/2398/2308059344_0ddf55de69_c.jpg" alt="L'Ivrogne dans la brousse — photo 8/9" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="2308059162"><img src="https://live.staticflickr.com/3006/2308059162_9dddcd7506_c.jpg" alt="L'Ivrogne dans la brousse — photo 9/9" loading="lazy" decoding="async"></figure>
+      <button class="nav prev" type="button" aria-label="Précédent">‹</button>
+      <button class="nav next" type="button" aria-label="Suivant">›</button>
+    </div>
+    <div class="dots"><button type="button" class="dot" aria-label="1 / 9"></button><button type="button" class="dot" aria-label="2 / 9"></button><button type="button" class="dot" aria-label="3 / 9"></button><button type="button" class="dot" aria-label="4 / 9"></button><button type="button" class="dot" aria-label="5 / 9"></button><button type="button" class="dot" aria-label="6 / 9"></button><button type="button" class="dot" aria-label="7 / 9"></button><button type="button" class="dot" aria-label="8 / 9"></button><button type="button" class="dot" aria-label="9 / 9"></button></div>
+  </div>
+  <p class="more"><a class="btn" href="https://www.flickr.com/photos/kcecilek/albums/72157612703326649/" target="_blank" rel="noopener">Voir plus de photos</a></p>
+  <section class="piece fiche">
+    <dl class="cartouche">
+      <dt>Genre</dt>
+      <dd>Théâtre (adaptation d’un roman)</dd>
+      <dt>D'après</dt>
+      <dd>Amos Tutuola</dd>
+      <dt>Mise en scène</dt>
+      <dd>Philippe Adrien</dd>
+      <dt>Lieu</dt>
+      <dd>Théâtre de la Tempête (Paris)</dd>
+      <dt>Année</dt>
+      <dd>2002</dd>
+      <dt>Rôle de Cécile</dt>
+      <dd>Masques</dd>
+      <dt>Lien</dt>
+      <dd><a href="https://lesarchivesduspectacle.net/p/2927-Philippe-Adrien" target="_blank" rel="noopener">Les Archives du spectacle — Philippe Adrien</a></dd>
+    </dl>
+  </section>
+
+  <h2>Calacas <small>(2011)</small></h2>
+  <section class="piece">
+    <p>Inspiré de la fête mexicaine des morts : les squelettes, les calacas, en sont les héros. Cécile a fait les masques.</p>
+  </section>
+  <div class="gallery" role="region" aria-roledescription="carousel" aria-label="Calacas — photos" tabindex="0">
+    <div class="stage">
+      <figure class="slide" id="6744512281"><img src="https://live.staticflickr.com/7155/6744512281_a0cace42c0_c.jpg" alt="Calacas — photo 1/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="6744826721"><img src="https://live.staticflickr.com/7021/6744826721_e5a145598d.jpg" alt="Calacas — photo 2/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="6744847119"><img src="https://live.staticflickr.com/7154/6744847119_0fc65444f6_c.jpg" alt="Calacas — photo 3/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="6744858351"><img src="https://live.staticflickr.com/7006/6744858351_0c9dcba0e1_c.jpg" alt="Calacas — photo 4/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="6744862423"><img src="https://live.staticflickr.com/7022/6744862423_e4023d3fc4.jpg" alt="Calacas — photo 5/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="6744876901"><img src="https://live.staticflickr.com/7142/6744876901_e12ff61839.jpg" alt="Calacas — photo 6/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="6744881327"><img src="https://live.staticflickr.com/7171/6744881327_c1d2cc822c.jpg" alt="Calacas — photo 7/8" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="6744927283"><img src="https://live.staticflickr.com/7004/6744927283_506c38c373_z.jpg" alt="Calacas — photo 8/8" loading="lazy" decoding="async"></figure>
+      <button class="nav prev" type="button" aria-label="Précédent">‹</button>
+      <button class="nav next" type="button" aria-label="Suivant">›</button>
+    </div>
+    <div class="dots"><button type="button" class="dot" aria-label="1 / 8"></button><button type="button" class="dot" aria-label="2 / 8"></button><button type="button" class="dot" aria-label="3 / 8"></button><button type="button" class="dot" aria-label="4 / 8"></button><button type="button" class="dot" aria-label="5 / 8"></button><button type="button" class="dot" aria-label="6 / 8"></button><button type="button" class="dot" aria-label="7 / 8"></button><button type="button" class="dot" aria-label="8 / 8"></button></div>
+  </div>
+  <p class="more"><a class="btn" href="https://www.flickr.com/photos/kcecilek/albums/72157628986631787/with/6744908615" target="_blank" rel="noopener">Voir plus de photos</a></p>
+  <div class="vid">
+    <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/olChv1w1hVc" title="Bande-annonce — Théâtre équestre Zingaro" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p class="vcap">▶ Bande-annonce — Théâtre équestre Zingaro — <a href="https://www.youtube.com/watch?v=olChv1w1hVc" target="_blank" rel="noopener">YouTube</a></p>
+  </div>
+
+  <section class="piece fiche">
+    <dl class="cartouche">
+      <dt>Genre</dt>
+      <dd>Théâtre équestre</dd>
+      <dt>Mise en scène</dt>
+      <dd>Bartabas (Zingaro)</dd>
+      <dt>Lieu</dt>
+      <dd>Théâtre équestre Zingaro, Fort d'Aubervilliers</dd>
+      <dt>Année</dt>
+      <dd>novembre 2011</dd>
+      <dt>Rôle de Cécile</dt>
+      <dd>Masques</dd>
+      <dt>Lien</dt>
+      <dd><a href="https://eshop.bartabas.fr/produit/program-calacas/?lang=en" target="_blank" rel="noopener">Théâtre équestre Zingaro — programme Calacas</a></dd>
+    </dl>
+  </section>
+
+  <h2>Buster Keaton <small>(2021)</small></h2>
+  <section class="piece">
+    <p>Hommage au cinéma muet : cinq comédiens y incarnent Buster Keaton. Cécile a fait les masques et les perruques.</p>
+  </section>
+  <div class="gallery" role="region" aria-roledescription="carousel" aria-label="Buster Keaton — photos" tabindex="0">
+    <div class="stage">
+      <figure class="slide" id="55694030441"><img src="https://live.staticflickr.com/65535/55694030441_be48944bfb.jpg" alt="Buster Keaton — photo 1/6" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55694434620"><img src="https://live.staticflickr.com/65535/55694434620_1e5471e631.jpg" alt="Buster Keaton — photo 2/6" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55694030571"><img src="https://live.staticflickr.com/65535/55694030571_a46dd758d8.jpg" alt="Buster Keaton — photo 3/6" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55694202649"><img src="https://live.staticflickr.com/65535/55694202649_c90347e2c2.jpg" alt="Buster Keaton — photo 4/6" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55694202569"><img src="https://live.staticflickr.com/65535/55694202569_aa670c570d.jpg" alt="Buster Keaton — photo 5/6" loading="lazy" decoding="async"></figure>
+      <figure class="slide" id="55694137583"><img src="https://live.staticflickr.com/65535/55694137583_e65e021c4a.jpg" alt="Buster Keaton — photo 6/6" loading="lazy" decoding="async"></figure>
+      <button class="nav prev" type="button" aria-label="Précédent">‹</button>
+      <button class="nav next" type="button" aria-label="Suivant">›</button>
+    </div>
+    <div class="dots"><button type="button" class="dot" aria-label="1 / 6"></button><button type="button" class="dot" aria-label="2 / 6"></button><button type="button" class="dot" aria-label="3 / 6"></button><button type="button" class="dot" aria-label="4 / 6"></button><button type="button" class="dot" aria-label="5 / 6"></button><button type="button" class="dot" aria-label="6 / 6"></button></div>
+  </div>
+  <p class="more"><a class="btn" href="https://www.flickr.com/photos/kcecilek/albums/72177720337090181/" target="_blank" rel="noopener">Voir plus de photos</a></p>
+  <section class="piece fiche">
+    <dl class="cartouche">
+      <dt>Genre</dt>
+      <dd>Théâtre</dd>
+      <dt>Conception et mise en scène</dt>
+      <dd>Marcial Di Fonzo Bo, Élise Vigier</dd>
+      <dt>Lieu</dt>
+      <dd>Comédie de Caen</dd>
+      <dt>Année</dt>
+      <dd>2021</dd>
+      <dt>Rôle de Cécile</dt>
+      <dd>Masques et perruques</dd>
+      <dt>Lien</dt>
+      <dd><a href="https://www.comediedecaen.com/programmation/2020-2021/buster-keaton/" target="_blank" rel="noopener">Comédie de Caen — Buster Keaton</a></dd>
+    </dl>
+  </section>
+
+  <footer>
+    <p>Sources : <a href="https://lesarchivesduspectacle.net/p/2673-Cecile-Kretschmar">Les Archives du spectacle</a></p>
+    <p>Photos : Cécile Kretschmar — <a href="https://www.flickr.com/photos/kcecilek/">Flickr</a></p>
+  </footer>
+</main>
+<script>
+document.querySelectorAll (".gallery").forEach(function(g){
+  var s=g.querySelectorAll(".slide"), d=g.querySelectorAll(".dot"), n=s.length, i=0,
+      st=g.querySelector(".stage"), pv=g.querySelector(".prev"), nx=g.querySelector(".next");
+  function pre(k){ var im=s[(k+n)%n].querySelector("img"); if(im){ var p=new Image(); p.src=im.src; } }
+  function show(k){
+    i=(k+n)%n;
+    s.forEach(function(e,j){ e.classList.toggle("on",j===i); });
+    d.forEach(function(e,j){ if(j===i) e.setAttribute("aria-current","true"); else e.removeAttribute("aria-current"); });
+    pre(i+1); pre(i-1);
+  }
+  pv.onclick=function(){ show(i-1); }; nx.onclick=function(){ show(i+1); };
+  d.forEach(function(e,j){ e.onclick=function(){ show(j); }; });
+  g.addEventListener("keydown",function(e){
+    if(e.key==="ArrowLeft"){ show(i-1); e.preventDefault(); }
+    if(e.key==="ArrowRight"){ show(i+1); e.preventDefault(); }
+  });
+  var x0=null;
+  st.addEventListener("touchstart",function(e){ x0=e.touches[0].clientX; },{passive:true});
+  st.addEventListener("touchend",function(e){
+    if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>40) show (dx<0?i+1:i-1);
+  },{passive:true});
+  show(0);
+});
+</script>
+</body>
+</html>
